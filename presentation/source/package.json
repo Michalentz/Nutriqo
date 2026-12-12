@@ -1,0 +1,7 @@
+{
+  "name": "nutriqo-deck",
+  "private": true,
+  "description": "Builds the Nutriqo slide deck (pre-renders the equations with MathJax)",
+  "scripts": { "build": "node build.js" },
+  "dependencies": { "mathjax-full": "3.2.2" }
+}

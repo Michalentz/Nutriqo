@@ -1,0 +1,2131 @@
+<meta name="color-scheme" content="light" />
+<title>Nutriqo AIE1901 Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2317301f'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23c6ef6e' stroke-width='6'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%23c6ef6e'/%3E%3C/svg%3E" />
+<style>
+/* VOICE  work: a 10-minute course presentation, in the team's own Nutriqo v5.0 brand
+   IDEA   the Nutriqo website itself, turned into a sequence of 1600×900 stages
+   PICTURE each slide's own diagram: search-space curve, flow, tree, paired charts
+   COLOUR paper #f5f6ef, ink #142319, deep green #14291c, lime #c6ef6e, store colours
+   TYPE   Inter (display + text), Newsreader italic accents, JetBrains Mono labels
+   LAYOUT fixed 16:9 stage scaled to the screen; letterboxed on tall phones */
+/*__MATHJAX_CSS__*/
+:root {
+  --bg: #f5f6ef; --bg-2: #eef1e6; --paper: #ffffff;
+  --ink: #142319; --ink-2: #2b3d31; --muted: #63736a; --faint: #9aa79d;
+  --line: #e1e6da; --line-2: #d3dbcb;
+  --green: #2f6a43; --deep: #14291c; --deep-2: #1c3626;
+  --lime: #c6ef6e; --lime-2: #b2e04f; --lime-soft: #ecf8d2;
+  --red: #c0472f; --red-soft: #f6dcd4; --amber: #b7791f; --amber-soft: #f8ebd2;
+  --src-T: #e2703a; --src-L: #3a77c4; --src-M: #13a07a;
+  --sans: "Inter", "SF Pro Display", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Iowan Old Style", "Newsreader", "Palatino Linotype", Palatino, Georgia, "Songti SC", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --ease-back: cubic-bezier(.34, 1.56, .64, 1);
+  --shadow-lg: 0 30px 80px -30px rgba(20, 45, 28, .35);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+svg { display: block; }
+:focus-visible { outline: 3px solid var(--lime-2); outline-offset: 3px; border-radius: 6px; }
+mjx-container[jax="SVG"] { margin: 0 !important; }
+mjx-container[jax="SVG"] > svg { display: inline-block; }
+mjx-container[jax="SVG"][display="true"] { display: inline-block !important; text-align: left !important; }
+
+/* ---------------------------------------------------------------- stage */
+.stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; transform: translate(-50%, -50%) scale(var(--s, 1)); cursor: default; }
+.slide { position: absolute; inset: 0; visibility: hidden; will-change: transform, opacity, clip-path; }
+.slide.current { visibility: visible; }
+.pad { position: absolute; inset: 0; padding: 128px 120px 110px; }
+.panel { position: absolute; inset: 18px; border-radius: 48px; overflow: hidden; }
+
+/* ---------------------------------------------------------------- type */
+.label { font-family: var(--mono); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); margin: 0 0 18px; display: inline-flex; gap: .5em; align-items: center; }
+.label::before { content: "["; opacity: .55; }
+.label::after { content: "]"; opacity: .55; }
+.h2 { font-size: 58px; line-height: 1.04; letter-spacing: -0.042em; font-weight: 640; margin: 0; }
+.h2.sm { font-size: 52px; }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.03em; }
+.accent { color: var(--green); }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); }
+.head { margin-bottom: 34px; }
+.cap { font-size: 14px; color: var(--muted); font-style: italic; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; border-radius: 999px; padding: 4px 11px; border: 1px solid currentColor; white-space: nowrap; }
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 26px 28px; position: relative; }
+
+/* ---------------------------------------------------------------- entrances */
+.line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.split { display: inline-block; transform: translateY(110%) rotate(2deg); transform-origin: 0 100%; transition: transform 1.15s var(--ease) var(--d, 0s); }
+.rv { opacity: 0; transform: translateY(30px); filter: blur(6px); transition: opacity .9s var(--ease) var(--d, 0s), transform 1.1s var(--ease) var(--d, 0s), filter .9s var(--ease) var(--d, 0s); }
+.pop { opacity: 0; transform: translateY(36px) scale(.95); transition: opacity .8s var(--ease) var(--d, 0s), transform 1.1s var(--ease) var(--d, 0s), box-shadow .6s var(--ease), background .6s, border-color .6s; }
+.fade { opacity: 0; transition: opacity 1.2s var(--ease) var(--d, 0s); }
+.wipe { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s var(--ease-io) var(--d, 0s); }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease-io) var(--d, 0s); }
+.grow-x { transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.3s var(--ease) var(--d, 0s); }
+.grow-y { transform: scaleY(0); transform-origin: 50% 100%; transition: transform 1.3s var(--ease) var(--d, 0s); }
+.in .split, .in .grow-x, .in .grow-y { transform: none; }
+.in .rv { opacity: 1; transform: none; filter: none; }
+.in .pop { opacity: 1; transform: none; }
+.in .fade { opacity: 1; }
+.in .wipe { clip-path: inset(0 0 0 0); }
+.in .draw { stroke-dashoffset: 0; }
+.slide:not(.in) *, .slide:not(.in) *::before, .slide:not(.in) *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-play-state: paused; }
+
+/* ---------------------------------------------------------------- chrome */
+.chrome { position: absolute; inset: 0; pointer-events: none; z-index: 20; color: var(--ink); transition: color .6s var(--ease); }
+.chrome button { pointer-events: auto; }
+body.on-dark .chrome { color: #eef3e8; }
+.progress { position: absolute; left: 0; top: 0; height: 4px; width: 100%; }
+.progress i { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--green), var(--lime-2)); transition: transform .9s var(--ease); }
+.brand { position: absolute; left: 60px; top: 42px; display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 23px; letter-spacing: -0.04em; }
+.brand-mark { width: 36px; height: 36px; border-radius: 11px; background: var(--deep); color: var(--lime); display: grid; place-items: center; transition: background .6s, color .6s; }
+body.on-dark .brand-mark { background: var(--lime); color: var(--deep); }
+.brand-mark svg { width: 22px; height: 22px; }
+.brand .dot { color: var(--lime-2); }
+.brand-course { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .06em; opacity: .55; margin-left: 4px; }
+.section-name { position: absolute; left: 50%; top: 42px; transform: translateX(-50%); height: 38px; padding: 0 18px; border-radius: 999px; display: inline-grid; place-items: center; overflow: hidden; font-weight: 600; font-size: 14px; background: rgba(255,255,255,.88); border: 1px solid var(--line); transition: background .6s, border-color .6s; }
+body.on-dark .section-name { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); }
+.section-name span, .counter .now span { grid-area: 1 / 1; display: block; white-space: nowrap; text-align: center; }
+.counter { position: absolute; right: 60px; top: 50px; font-family: var(--mono); font-size: 14px; letter-spacing: .08em; display: flex; gap: 8px; align-items: center; }
+.counter .now { display: inline-grid; height: 1.3em; overflow: hidden; }
+.counter .tot { opacity: .45; }
+.dots { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); display: flex; gap: 7px; align-items: center; }
+.dots i { width: 9px; height: 9px; border-radius: 999px; background: currentColor; opacity: .2; transition: width .6s var(--ease), opacity .4s, background .6s; }
+.dots i.on { width: 34px; opacity: 1; background: var(--deep); }
+body.on-dark .dots i.on { background: var(--lime); }
+.dots .gap { width: 14px; height: 1px; background: currentColor; opacity: .25; }
+
+/* ==========================================================================
+   01 TITLE
+   ========================================================================== */
+.s-title .glow { position: absolute; right: -12%; bottom: -50%; width: 95%; height: 105%; background: radial-gradient(closest-side, rgba(198,239,110,.5), transparent); filter: blur(24px); animation: breathe 10s var(--ease-io) infinite alternate; }
+@keyframes breathe { to { transform: translate(-6%, -5%) scale(1.12); } }
+.title-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 50px; height: 100%; align-items: center; }
+.lockup { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+.lockup .brand-mark { width: 50px; height: 50px; border-radius: 15px; }
+.lockup .brand-mark svg { width: 32px; height: 32px; }
+.lockup b { font-size: 38px; letter-spacing: -0.05em; font-weight: 720; line-height: 1; }
+.lockup b .dot { color: var(--lime-2); }
+.title-h1 { font-size: 76px; line-height: .98; letter-spacing: -0.05em; font-weight: 660; margin: 0 0 26px; }
+.strap { font-size: 23px; font-weight: 560; color: var(--ink-2); margin: 0 0 30px; letter-spacing: -0.02em; max-width: 26em; }
+.members { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.members span { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 7px 15px; font-size: 16px; font-weight: 550; }
+.members .anon { color: transparent; text-shadow: 0 0 9px rgba(20,35,25,.75); user-select: none; }
+.kw { display: flex; gap: 0; align-items: center; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.kw span + span::before { content: "|"; margin: 0 14px; opacity: .4; }
+.browser { position: relative; border-radius: 18px; overflow: hidden; background: var(--paper); box-shadow: 0 50px 100px -40px rgba(20,45,28,.45), 0 0 0 1px rgba(20,35,25,.08); }
+.browser-bar { height: 38px; display: flex; align-items: center; gap: 7px; padding: 0 16px; background: #eef1e8; border-bottom: 1px solid var(--line); }
+.browser-bar i { width: 11px; height: 11px; border-radius: 50%; background: #d4dbcc; }
+.browser-bar span { margin-left: 14px; flex: 1; height: 24px; border-radius: 8px; background: #fff; font-family: var(--mono); font-size: 12px; color: var(--muted); display: flex; align-items: center; padding: 0 12px; }
+.shot-wrap { perspective: 1800px; }
+.shot { transform: rotateY(-12deg) rotateX(5deg) translateY(60px) scale(.94); opacity: 0; transform-origin: 30% 50%; transition: transform 1.6s var(--ease) .35s, opacity 1s var(--ease) .35s; }
+.in .shot { transform: rotateY(-5deg) rotateX(2deg); opacity: 1; }
+.shot img { display: block; width: 100%; height: auto; }
+.float { animation: float 7s var(--ease-io) infinite alternate; }
+@keyframes float { to { transform: translateY(-14px); } }
+
+/* ==========================================================================
+   02 PROBLEM
+   ========================================================================== */
+.intro { font-size: 21px; color: var(--ink-2); margin: 14px 0 0; }
+.vs-grid { display: grid; grid-template-columns: 1fr 64px 1fr; gap: 18px; align-items: stretch; margin-top: 30px; }
+.student { display: grid; grid-template-columns: 1fr 250px; gap: 10px; padding: 26px 26px 24px 32px; min-height: 260px; overflow: hidden; }
+.student .who { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.student .yen { font-size: 86px; font-weight: 680; letter-spacing: -0.06em; line-height: 1; margin: 8px 0 12px; }
+.student .yen small { font-size: .42em; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-left: 6px; }
+.student h3 { margin: 0 0 6px; font-size: 30px; letter-spacing: -0.035em; line-height: 1.1; }
+.student p { margin: 0; color: var(--muted); font-size: 17px; }
+.student.b { background: var(--deep); color: #fff; border-color: transparent; }
+.student.b .who, .student.b p, .student.b .yen small { color: #b9c8b6; }
+.student.b h3 { color: var(--lime); }
+.vs { align-self: center; width: 64px; height: 64px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-weight: 700; font-size: 18px; color: var(--deep); transform: scale(0) rotate(-120deg); transition: transform .9s var(--ease-back) .7s; }
+.in .vs { transform: none; }
+.illus { width: 250px; height: 210px; align-self: end; overflow: visible; }
+.drop { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; transform: translateY(-120px); transition: transform .9s var(--ease-back) var(--d), opacity .3s var(--d); }
+.in .drop { opacity: 1; transform: none; }
+.question { margin-top: 22px; display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: center; border-top: 1px solid var(--line-2); padding-top: 22px; }
+.question .same { font-family: var(--mono); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--green); line-height: 1.7; }
+.question .same b { color: var(--ink); font-weight: 600; }
+.question p { margin: 0; font-size: 29px; line-height: 1.25; letter-spacing: -0.025em; font-weight: 560; }
+.question p em { font-family: var(--serif); font-weight: 400; color: var(--green); }
+
+/* ==========================================================================
+   03 COMBINATORIAL EXPLOSION
+   ========================================================================== */
+.ce-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 50px; align-items: start; }
+.chain { display: flex; align-items: center; gap: 18px; font-size: 27px; color: var(--ink-2); flex-wrap: nowrap; }
+.chain .arr { color: var(--faint); font-size: 22px; }
+.chain .lbl { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.giant { font-size: 136px; font-weight: 700; letter-spacing: -0.06em; line-height: 1; margin: 18px 0 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.giant sup { font-size: .46em; letter-spacing: -0.03em; vertical-align: top; position: relative; top: -.1em; color: var(--green); display: inline-block; min-width: 2.1ch; }
+.giant .x { color: var(--faint); font-weight: 400; margin: 0 .08em; }
+.ce-chart { width: 100%; height: 262px; overflow: visible; }
+.ce-chart text { font-family: var(--mono); font-size: 13px; fill: var(--muted); }
+.ce-chart .ax { stroke: var(--line-2); }
+.ce-chart .curve { fill: none; stroke: var(--green); stroke-width: 4; stroke-linecap: round; }
+.ce-chart .ref { stroke: var(--src-T); stroke-dasharray: 5 6; stroke-width: 1.5; }
+.methods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 18px; }
+.method { padding: 16px 22px 18px; display: grid; align-content: start; gap: 7px; }
+.method h3 { margin: 0; font-size: 22px; letter-spacing: -0.03em; }
+.method p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.42; }
+.method .tag { justify-self: start; }
+.method.bad .tag { color: var(--red); }
+.method.mid .tag { color: var(--amber); }
+.method.dp .tag { color: var(--src-L); }
+.method.best { background: var(--lime); border-color: transparent; }
+.method.best p { color: var(--ink-2); }
+.method.best .tag { color: var(--deep); background: rgba(255,255,255,.5); border-color: transparent; }
+/* mini illustrations, drawn by script */
+.mill { display: block; width: 100%; height: 56px; overflow: visible; margin: 3px 0 2px; }
+.mill text { font-family: var(--mono); font-size: 11.5px; fill: var(--muted); }
+.mill .grow-x { transform-box: fill-box; }
+.mill .br { fill: none; stroke: var(--red); stroke-width: 1.1; opacity: .5; }
+.mill .wedge { fill: url(#gBrute); }
+.mill .hot { fill: var(--red); font-weight: 600; }
+.mill .track { fill: var(--bg-2); }
+.mill .band { fill: rgba(178, 224, 79, .55); }
+.mill .seg { fill: var(--amber); }
+.mill .gap { fill: var(--red); }
+.mill .cell { fill: var(--line); transition: fill .35s var(--ease) var(--d, 0s); }
+.in .mill .cell { fill: var(--src-L); }
+.mill .ghost { fill: var(--paper); stroke: var(--src-L); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.mill .blue { fill: var(--src-L); font-weight: 600; }
+.mill .edge { fill: none; stroke: var(--deep); stroke-width: 1.4; opacity: .4; }
+.mill .edge.far { opacity: .25; stroke-dasharray: 2 3; }
+.mill .win { fill: none; stroke: var(--deep); stroke-width: 3; stroke-linecap: round; }
+.mill .node { fill: var(--deep); }
+.mill .cut { fill: var(--red); font-family: var(--sans); font-size: 13px; font-weight: 700; }
+.mill .ink { fill: var(--deep); font-weight: 600; }
+
+/* ==========================================================================
+   04 DATA
+   ========================================================================== */
+.data-top { display: grid; grid-template-columns: 1.45fr .55fr 1fr; gap: 18px; }
+.bars { display: grid; gap: 8px; margin-top: 12px; }
+.bar-row { display: grid; grid-template-columns: 170px 1fr 70px; gap: 16px; align-items: center; }
+.bar-row .nm { font-weight: 620; font-size: 18px; line-height: 1.15; }
+.bar-row .nm small { display: block; font-weight: 450; color: var(--muted); font-size: 14px; }
+.bar-row .track { height: 28px; border-radius: 10px; background: var(--bg-2); overflow: hidden; }
+.bar-row .track i { display: block; height: 100%; border-radius: 10px; background: var(--c); width: var(--w); }
+.bar-row b { font-size: 26px; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; text-align: right; }
+.card-title { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.total { background: var(--deep); color: #fff; border-color: transparent; display: grid; align-content: space-between; }
+.total .card-title { color: #b9c8b6; }
+.total b { font-size: 64px; letter-spacing: -0.06em; line-height: 1; font-weight: 680; color: var(--lime); font-variant-numeric: tabular-nums; }
+.total span { font-size: 15px; color: #b9c8b6; }
+.fields { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.fields span { font-size: 15px; padding: 6px 13px; border-radius: 999px; background: var(--lime-soft); color: #305b12; font-weight: 550; }
+.flow { display: grid; grid-template-columns: .7fr 1.15fr 1.3fr .85fr; gap: 0; margin-top: 18px; position: relative; }
+.flow .st { position: relative; padding: 0 26px 0 0; }
+.flow .st h4 { margin: 0 0 6px; font-size: 20px; letter-spacing: -0.02em; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.flow .st h4 i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 13px; font-family: var(--mono); background: var(--paper); border: 1.5px solid var(--line-2); flex: none; position: relative; z-index: 1; }
+.flow .st:last-child h4 i { background: var(--lime); border-color: var(--lime-2); }
+.flow ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 15px; color: var(--muted); }
+.flow ul li::before { content: "–"; margin-right: 8px; color: var(--faint); }
+.flow .rail { position: absolute; left: 15px; right: 0; top: 15px; height: 2px; background: var(--line-2); }
+.flow .rail i { position: absolute; inset: 0; background: var(--green); transform-origin: 0 50%; }
+.flow .rail b { position: absolute; top: -5px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--lime-2); box-shadow: 0 0 0 5px rgba(178,224,79,.25); opacity: 0; }
+.in .flow .rail b { animation: travel 3.6s 1.6s var(--ease-io) infinite; }
+@keyframes travel { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: calc(100% - 12px); opacity: 0; } }
+.foot { position: absolute; left: 120px; bottom: 96px; font-size: 13px; color: var(--muted); font-style: italic; }
+
+/* ==========================================================================
+   04b DATA SOURCES (live photos · videos · WeChat mini-programs)
+   ========================================================================== */
+.srcs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
+.src { padding: 16px 16px 26px; border-radius: 30px; display: grid; grid-template-rows: auto auto 1fr; }
+.src .ill { height: 230px; border-radius: 20px; background: var(--bg-2); overflow: hidden; position: relative; }
+.src .ill svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.src .txt { padding: 22px 14px 0; }
+.src h3 { margin: 0; font-size: 35px; line-height: 1.08; letter-spacing: -0.04em; font-weight: 660; white-space: nowrap; }
+.src h3 small { display: block; margin-top: 6px; font-size: 19px; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
+.src p { margin: 12px 0 0; font-size: 21px; line-height: 1.4; color: var(--ink-2); }
+.src .num { position: absolute; top: 14px; left: 16px; z-index: 2; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; padding: 5px 11px; border-radius: 999px; background: var(--paper); color: var(--green); }
+/* photo: focus brackets settle, then the shutter flashes */
+.ph-br { transform-box: view-box; transform-origin: 268px 118px; transform: scale(1.25); opacity: 0; transition: transform 1s var(--ease-back) var(--d), opacity .5s var(--d); }
+.in .ph-br { transform: none; opacity: 1; }
+.ph-flash { fill: #fff; opacity: 0; }
+.in .ph-flash { animation: shutter 4.2s 1.7s infinite; }
+@keyframes shutter { 0%, 100% { opacity: 0; } 3% { opacity: .9; } 14% { opacity: 0; } }
+.ph-row { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); transition: transform .7s var(--ease) var(--d); }
+.in .ph-row { transform: none; }
+/* video: shelf pans, REC blinks, timeline runs */
+.in .vd-pan { animation: pan 9s linear infinite; }
+@keyframes pan { to { transform: translateX(-200px); } }
+.in .vd-rec { animation: rec 1.2s steps(1) infinite; }
+@keyframes rec { 50% { opacity: 0; } }
+.vd-bar { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); }
+.in .vd-bar { animation: tl 9s linear infinite; }
+@keyframes tl { to { transform: scaleX(1); } }
+/* wechat: logo bounces in, bubbles bob, menu rows slide in */
+.wx-logo { transform-box: fill-box; transform-origin: 50% 50%; transform: scale(.4) rotate(-12deg); opacity: 0; transition: transform 1s var(--ease-back) .55s, opacity .4s .55s; }
+.in .wx-logo { transform: none; opacity: 1; }
+.in .wx-b1 { animation: bob 3.2s 1.6s ease-in-out infinite alternate; }
+.in .wx-b2 { animation: bob 3.2s 2.2s ease-in-out infinite alternate-reverse; }
+@keyframes bob { to { transform: translateY(-4px); } }
+.wx-row { opacity: 0; transform: translateX(26px); transition: opacity .6s var(--ease) var(--d), transform .8s var(--ease) var(--d); }
+.in .wx-row { opacity: 1; transform: none; }
+.wx-tap { opacity: 0; }
+.in .wx-tap { animation: tap 3.6s 2.4s infinite; }
+@keyframes tap { 0%, 100% { opacity: 0; transform: scale(.6); } 12% { opacity: .55; transform: scale(1); } 30% { opacity: 0; transform: scale(1.5); } }
+.wx-tap { transform-box: fill-box; transform-origin: 50% 50%; }
+/* converge strip */
+.merge { margin-top: 22px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 22px; }
+.merge .ln { height: 2px; background: var(--line-2); position: relative; overflow: hidden; border-radius: 2px; }
+.merge .ln i { position: absolute; inset: 0; background: var(--green); }
+.merge .ln.r i { transform-origin: 100% 50%; }
+.merge .pill { display: flex; align-items: center; gap: 14px; padding: 14px 28px; border-radius: 999px; background: var(--deep); color: #fff; font-size: 22px; font-weight: 560; letter-spacing: -0.01em; white-space: nowrap; }
+.merge .pill b { color: var(--lime); font-size: 26px; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.merge .pill span { color: #b9c8b6; font-weight: 450; }
+
+/* ==========================================================================
+   05 INTRODUCING NUTRIQO (tour)
+   ========================================================================== */
+.tour-grid { display: grid; grid-template-columns: 500px 1fr; gap: 50px; height: 100%; align-items: center; }
+.tour-grid .h2 { font-size: 44px; }
+.tour-sub { font-size: 18px; color: var(--muted); margin: 14px 0 24px; }
+.tour-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tour-step { display: grid; grid-template-columns: 46px 1fr; gap: 0 12px; padding: 10px 14px; border-radius: 16px; opacity: .4; transition: opacity .5s var(--ease), background .5s var(--ease); }
+.tour-step.on { opacity: 1; background: var(--paper); box-shadow: 0 10px 30px -18px rgba(20,45,28,.35); }
+.tour-step .n { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-family: var(--mono); font-size: 14px; background: var(--bg-2); color: var(--green); transition: background .5s, color .5s; grid-row: span 2; }
+.tour-step.on .n { background: var(--deep); color: var(--lime); }
+.tour-step h4 { margin: 0; font-size: 20px; letter-spacing: -0.02em; line-height: 40px; }
+.tour-step p { margin: 0; font-size: 15px; color: var(--muted); display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+.tour-step p > span { overflow: hidden; }
+.tour-step.on p { grid-template-rows: 1fr; }
+.tour-note { font-size: 13px; color: var(--muted); margin: 14px 0 0 14px; font-style: italic; }
+.bf { height: 616px; }
+.bf-view { position: relative; height: 578px; overflow: hidden; background: var(--bg); }
+.bf-page { position: absolute; left: 0; top: 0; width: 1440px; height: 5600px; transform-origin: 0 0; transition: transform 1.2s var(--ease-io); }
+.bf-page img { width: 1440px; height: 5600px; display: block; }
+.ring { position: absolute; border-radius: 30px; border: 6px solid var(--lime-2); box-shadow: 0 0 0 9999px rgba(20,35,25,.42); transition: left 1.2s var(--ease-io), top 1.2s var(--ease-io), width 1.2s var(--ease-io), height 1.2s var(--ease-io), opacity .6s; opacity: 0; }
+.ring.on { opacity: 1; }
+.ring b { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 50%; background: var(--deep); color: var(--lime); display: grid; place-items: center; font-family: var(--mono); font-size: 24px; font-weight: 500; box-shadow: 0 0 0 6px var(--lime-2); }
+
+/* ==========================================================================
+   06 LLM APPROACH
+   ========================================================================== */
+.zones { display: grid; grid-template-columns: 1fr 3fr 1fr; gap: 14px; margin-top: 8px; }
+.zone { border-radius: 26px; padding: 16px 12px 18px; position: relative; }
+.zone > .zt { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 0 8px 12px; display: block; }
+.zone.z0 { background: var(--bg-2); color: var(--muted); }
+.zone.z1 { background: var(--lime); }
+.zone.z1 .zt { color: var(--deep); }
+.zone.z2 { background: var(--deep); color: #fff; }
+.zone.z2 .zt { color: var(--lime); }
+.zone.z3 { background: var(--paper); border: 1px solid var(--line); }
+.zone.z3 .zt { color: var(--green); }
+.zone .nodes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
+.node { background: rgba(255,255,255,.75); border-radius: 18px; padding: 16px 14px 14px; min-height: 230px; display: grid; align-content: start; gap: 8px; color: var(--ink); position: relative; transition: transform .6s var(--ease), box-shadow .6s var(--ease), opacity .8s var(--ease) var(--d, 0s); }
+.z1 .node { background: rgba(255,255,255,.55); }
+.z2 .node { background: rgba(255,255,255,.07); color: #fff; }
+.z3 .node { background: var(--lime-soft); }
+.node svg.ic { width: 34px; height: 34px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.z2 .node svg.ic { stroke: var(--lime); }
+.node h4 { margin: 0; font-size: 21px; line-height: 1.15; letter-spacing: -0.02em; }
+.node p { margin: 0; font-size: 15.5px; line-height: 1.45; color: var(--muted); }
+.z1 .node p { color: var(--ink-2); }
+.z2 .node p { color: #b9c8b6; }
+.node .who { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+.z2 .node .who { color: var(--lime); }
+.node.lit { transform: translateY(-8px); box-shadow: 0 0 0 3px var(--lime-2), 0 20px 40px -20px rgba(20,45,28,.5); }
+.node .ar { position: absolute; right: -15px; top: 52px; width: 18px; height: 18px; border-radius: 50%; background: var(--paper); color: var(--deep); font-size: 11px; display: grid; place-items: center; z-index: 2; box-shadow: 0 0 0 1px var(--line-2); }
+.distinct { margin-top: 26px; display: flex; align-items: center; gap: 24px; background: var(--deep); color: #fff; border-radius: 24px; padding: 22px 30px; }
+.distinct .tag { color: var(--lime); }
+.distinct p { margin: 0; font-size: 30px; letter-spacing: -0.03em; font-weight: 560; }
+.distinct p em { font-family: var(--serif); font-weight: 400; color: var(--lime); }
+
+/* ==========================================================================
+   07 FORMULATION
+   ========================================================================== */
+.form-grid { display: grid; grid-template-columns: 1.75fr 1fr; gap: 40px; align-items: start; }
+.eq-row { display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.eq-row .k { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.eq-row .v { display: flex; align-items: center; gap: 26px; font-size: 28px; }
+.eq-row .v p { margin: 0; font-size: 16px; color: var(--muted); max-width: 22em; }
+.eqbox { display: inline-block; padding: 12px 22px; border-radius: 16px; background: var(--paper); border: 1.5px solid var(--line-2); }
+.objective { margin-top: 20px; background: var(--deep); color: #fff; border-radius: 28px; padding: 28px 34px; display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; }
+.objective .eq { font-size: 54px; color: var(--lime); }
+.objective dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; font-size: 16px; align-items: baseline; }
+.objective dt { font-size: 22px; color: var(--lime); }
+.objective dd { margin: 0; color: #cfdccb; }
+.objective .k { grid-column: 1 / -1; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--lime); }
+.scoring { padding: 22px 24px; }
+.scoring h3 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+.sc { display: grid; grid-template-columns: 116px 1fr; gap: 12px; align-items: center; padding: 11px 12px; border-radius: 14px; margin: 0 -12px; transition: background .6s var(--ease); }
+.sc + .sc { border-top: 1px dashed var(--line-2); }
+.sc h4 { margin: 0; font-size: 16px; line-height: 1.2; }
+.sc .eq { font-size: 21px; }
+.sc small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+.sc.hi { background: var(--lime); border-top-color: transparent; }
+.sc.hi + .sc { border-top-color: transparent; }
+.sc.hi h4::after { content: "Used in results"; display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-top: 4px; font-weight: 500; }
+
+/* ==========================================================================
+   08 CONSTRAINTS
+   ========================================================================== */
+.cons { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto; gap: 16px; }
+.con { padding: 16px 26px 18px; display: grid; gap: 8px; align-content: start; }
+.con .ck { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.con .ck i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: var(--lime); color: var(--deep); font-size: 12px; }
+.con .eq { font-size: 25px; }
+.con p { margin: 0; font-size: 15px; color: var(--muted); }
+.con.budget .eq { font-size: 28px; }
+.con.budget { grid-row: span 1; }
+.inst { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; margin-top: 4px; }
+.inst .eqbox { font-size: 24px; background: var(--lime-soft); border-color: transparent; }
+.nl { position: relative; height: 62px; }
+.nl .axis { position: absolute; left: 0; right: 0; top: 26px; height: 2px; background: var(--line-2); }
+.nl .win { position: absolute; top: 14px; height: 26px; border-radius: 7px; background: var(--lime-2); }
+.nl .over { position: absolute; top: 20px; height: 14px; right: 0; border-radius: 0 7px 7px 0; background: repeating-linear-gradient(45deg, var(--red-soft) 0 5px, transparent 5px 10px); }
+.nl .tk { position: absolute; top: 40px; transform: translateX(-50%); font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.nl .tk::before { content: ""; position: absolute; left: 50%; top: -12px; height: 8px; width: 1px; background: var(--faint); }
+.nl .pin { position: absolute; top: 0; transform: translateX(-50%); font-family: var(--mono); font-size: 11px; color: var(--green); white-space: nowrap; }
+.qty { display: flex; gap: 18px; align-items: flex-end; margin-top: 2px; }
+.qty div { display: grid; justify-items: center; gap: 4px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.qty .stack { display: flex; gap: 4px; height: 30px; align-items: flex-end; }
+.qty .stack i { width: 18px; height: 26px; border-radius: 5px; background: var(--green); }
+.qty .stack i.e { background: none; border: 1.5px dashed var(--line-2); }
+.must { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.must > div { border-radius: 14px; padding: 10px 14px; display: grid; gap: 4px; }
+.must .in-g { background: var(--lime-soft); }
+.must .ex { background: var(--red-soft); }
+.must b { font-size: 14px; }
+.more { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
+.more div { font-size: 15px; color: var(--muted); padding-left: 14px; border-left: 2px solid var(--line-2); }
+.more b { display: block; color: var(--ink); font-size: 16px; }
+.feasible { margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 18px; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; background: var(--lime); border-radius: 20px; padding: 12px 24px; }
+.feasible em { font-family: var(--serif); font-weight: 400; color: var(--green); font-size: 1.1em; }
+
+/* ==========================================================================
+   09 ALGORITHM (dark, 5 steps)
+   ========================================================================== */
+.s-algo .panel { background: var(--deep); color: #eef3e8; }
+.s-algo .label { color: var(--lime); }
+.s-algo .h2 { color: #fff; }
+.algo-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; margin-top: 26px; }
+.solver { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.solver div { border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 12px 16px; }
+.solver small { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #9fb29b; }
+.solver b { font-size: 21px; color: var(--lime); letter-spacing: -0.02em; }
+.algo-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.astep { display: grid; grid-template-columns: 40px 1fr; gap: 0 14px; padding: 10px 0; opacity: .3; transition: opacity .6s var(--ease); }
+.astep.done { opacity: .6; }
+.astep.on { opacity: 1; }
+.astep .n { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.3); display: grid; place-items: center; font-family: var(--mono); font-size: 13px; transition: background .5s, color .5s, border-color .5s; grid-row: span 2; }
+.astep.done .n { border-color: var(--lime); color: var(--lime); }
+.astep.on .n { background: var(--lime); color: var(--deep); border-color: var(--lime); }
+.astep h4 { margin: 0; font-size: 24px; letter-spacing: -0.03em; line-height: 34px; color: #fff; }
+.astep p { margin: 0; color: #b9c8b6; font-size: 17px; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--ease); }
+.astep p > span { overflow: hidden; }
+.astep.on p { grid-template-rows: 1fr; }
+.tree-card { border: 1px solid rgba(255,255,255,.1); border-radius: 28px; background: rgba(255,255,255,.03); padding: 18px 20px 14px; }
+.tree { width: 100%; height: 430px; overflow: visible; }
+.tree .tn { opacity: 0; transform: scale(.6); transform-box: fill-box; transform-origin: center; transition: opacity .5s var(--ease), transform .7s var(--ease-back); }
+.tree .tn.show { opacity: 1; transform: none; }
+.tree .tn rect { fill: var(--deep-2); stroke: rgba(255,255,255,.55); stroke-width: 1.5; }
+.tree .tn text { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; fill: #eef3e8; text-anchor: middle; dominant-baseline: central; }
+.tree .tn.prune rect { fill: rgba(192,71,47,.18); stroke: #d9785f; stroke-dasharray: 5 4; }
+.tree .tn.prune text { fill: #f0a893; }
+.tree .tn.ok rect { fill: rgba(198,239,110,.12); stroke: var(--lime); }
+.tree .tn.best rect { fill: var(--lime); stroke: var(--lime); }
+.tree .tn.best text { fill: var(--deep); font-weight: 600; }
+.tree .tn.best.show { animation: glow 2s 1s var(--ease-io) infinite; }
+@keyframes glow { 50% { filter: drop-shadow(0 0 14px rgba(198,239,110,.7)); } }
+.tree .te { fill: none; stroke: rgba(255,255,255,.3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s var(--ease-io) .1s; }
+.tree .te.show { stroke-dashoffset: 0; }
+.tree .te.red { stroke: #d9785f; }
+.tree .te.grn { stroke: var(--lime); stroke-width: 2.5; }
+.tree .note { font-family: var(--mono); font-size: 12px; fill: #9fb29b; opacity: 0; transition: opacity .6s .4s; }
+.tree .note.show { opacity: 1; }
+.tree .dimmed { opacity: .35 !important; }
+.tree-cap { font-size: 13px; color: #9fb29b; font-style: italic; margin: 4px 0 0; }
+
+/* ==========================================================================
+   10 EXPECTED OUTCOME: the inputs flow through the model, step by step
+   ========================================================================== */
+.pred-grid { display: grid; grid-template-columns: 460px minmax(0, 1fr); gap: 22px; margin-top: 16px; }
+.pred-left { display: grid; gap: 16px; grid-template-rows: auto 1fr; }
+.pred-left .catalog { display: grid; align-content: space-between; padding: 30px 24px 12px; }
+.inputs { padding: 15px 24px 15px; }
+.inputs dl { margin: 11px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+.inputs dl > div { display: grid; gap: 1px; align-content: start; font-size: 17px; line-height: 1.35; }
+.inputs dl > div.wide { grid-column: 1 / -1; padding-top: 9px; border-top: 1px dashed var(--line-2); }
+.inputs dt { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.inputs dd { margin: 0; font-weight: 600; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.inputs dd small { font-weight: 450; color: var(--muted); font-size: 14.5px; }
+.inputs .sd { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.inputs .mpill { background: var(--lime-soft); border: 1px solid #d4ecaa; border-radius: 999px; padding: 3px 11px; font-size: 15px; white-space: nowrap; }
+#inB { border-radius: 6px; padding: 0 3px; transition: background .4s; }
+.catalog { padding: 12px 22px 10px; }
+table.pt { width: 100%; border-collapse: collapse; font-size: 17.5px; table-layout: fixed; }
+table.pt col.c { width: 56px; }
+table.pt th, table.pt td { padding: 5px 6px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.pt th:first-child, table.pt td:first-child { text-align: left; }
+table.pt tr:last-child td { border-bottom: 0; }
+table.pt th { font-family: var(--serif); font-style: italic; font-size: 21px; font-weight: 400; color: var(--muted); }
+table.pt th:first-child { font-family: var(--mono); font-style: normal; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
+table.pt th sub { font-size: .62em; }
+table.pt td { font-variant-numeric: tabular-nums; }
+table.pt td:first-child { font-weight: 600; font-size: 16.5px; overflow: hidden; text-overflow: ellipsis; }
+table.pt td:first-child small { margin-left: 6px; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+table.pt td:first-child small.add { color: var(--amber); }
+table.pt td.scol, table.pt td.xcol { font-weight: 700; }
+table.pt td.xcol { color: var(--green); }
+table.pt .cv { border-radius: 6px; padding: 1px 4px; transition: background .4s, box-shadow .4s; }
+.xhead { position: relative; }
+.xhead .tagc { position: absolute; right: 2px; top: -19px; font-family: var(--mono); font-style: normal; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.xhead .tagc.on { opacity: 1; transform: none; }
+.catalog .cap { margin: 8px 0 0; font-size: 14px; }
+/* dark model card */
+.mcard { background: var(--deep); color: #eef3e8; border-color: transparent; padding: 16px 30px 6px; display: grid; grid-template-rows: max-content auto auto auto; }
+.mgrid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.06fr) minmax(0,1fr) 196px; column-gap: 16px; }
+.mcols { padding: 0 0 10px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.mcols span { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9fb29b; text-align: center; }
+.mcols span:last-child { text-align: right; }
+.mblock { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.1); transition: opacity .6s var(--ease); align-content: center; display: grid; }
+.mblock:last-child { border-bottom: 0; }
+.s-pred.stepping .mblock { opacity: .32; }
+.s-pred.stepping .mblock.act { opacity: 1; }
+.s-pred.stepping .mblock.done { opacity: .72; }
+.mhead { grid-column: 1 / 4; display: flex; align-items: center; gap: 12px; margin-bottom: 6px; line-height: 1.2; }
+.mhead .n { width: 27px; height: 27px; border-radius: 50%; border: 1.5px solid #9fb29b; display: inline-grid; place-items: center; font-family: var(--mono); font-size: 13px; flex: none; align-self: center; transition: background .5s, color .5s, border-color .5s; }
+.mblock.act .mhead .n, .mblock.done .mhead .n { background: var(--lime); color: var(--deep); border-color: var(--lime); }
+.mhead b { font-size: 19px; font-weight: 600; }
+.mf { font-family: var(--serif); font-style: italic; font-size: 21px; color: #fff; letter-spacing: 0; white-space: nowrap; }
+.mf .up { font-style: normal; font-family: var(--sans); font-size: .86em; }
+.mf sub { font-size: .6em; }
+.mf .big { font-style: normal; font-size: 1.25em; line-height: 0; }
+.mcard .ex, .mcard .rs { font-size: 22px; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.mcard .ex { color: #cfdccb; min-height: 40px; }
+.mblock .ex { grid-row: 2; } .mblock .rs { grid-row: 3; }
+.mcard .rs { min-height: 32px; position: relative; }
+.mcard .rs .res { font-weight: 650; font-size: 25px; color: #fff; }
+.mcard .rs.plus::before { content: "+"; position: absolute; left: -14px; top: 50%; transform: translate(-50%, -50%); color: #9fb29b; opacity: 0; transition: opacity .5s; }
+.mcard .rs.plus.on::before { opacity: 1; }
+.agg { grid-column: 4; grid-row: 1 / span 3; display: grid; align-content: center; justify-items: end; text-align: right; gap: 5px; }
+.agg .res { font-size: 29px; font-weight: 700; letter-spacing: -0.03em; color: var(--lime); line-height: 1; }
+.agg small { font-family: var(--mono); font-size: 12.5px; color: #9fb29b; letter-spacing: .04em; }
+.agg .res { white-space: nowrap; }
+.agg.z .res { font-size: 36px; }
+.agg .ck { font-family: var(--mono); font-size: 12.5px; color: #cfdccb; white-space: nowrap; opacity: 0; transform: translateY(5px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.agg .ck.on { opacity: 1; transform: none; }
+.agg .ck b { color: var(--lime); font-weight: 500; }
+.mblock[data-b="3"] .ex { font-size: 19.5px; }
+.frac { display: inline-grid; vertical-align: middle; text-align: center; font-size: .74em; line-height: 1.08; margin: 0 2px; }
+.frac > :first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px 1px; }
+.frac > :last-child { padding-top: 1px; }
+.slot { display: inline-grid; justify-items: center; border-radius: 6px; padding: 0 3px; transition: background .5s, color .5s; }
+.slot > span { grid-area: 1 / 1; transition: opacity .35s var(--ease), transform .45s var(--ease); }
+.slot .sym { font-family: var(--serif); font-style: italic; color: #9fb29b; }
+.slot .val { opacity: 0; transform: translateY(6px); color: var(--lime); font-weight: 600; }
+.slot.on .sym { opacity: 0; transform: translateY(-6px); }
+.slot.on .val { opacity: 1; transform: none; }
+.res { opacity: 0; transition: opacity .4s var(--ease); }
+.res.on { opacity: 1; }
+.flash { animation: flash 1s var(--ease); }
+@keyframes flash { 0% { background: rgba(198,239,110,.55); } 100% { background: transparent; } }
+.src-hl { animation: srchl 1s var(--ease); }
+@keyframes srchl { 0%, 60% { background: var(--lime); box-shadow: 0 0 0 3px var(--lime); } 100% { background: transparent; box-shadow: 0 0 0 3px transparent; } }
+.flyer { position: absolute; left: 0; top: 0; z-index: 30; pointer-events: none; background: var(--lime); color: var(--deep); font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; padding: 4px 12px; border-radius: 9px; box-shadow: 0 10px 24px -8px rgba(20,41,28,.55); white-space: nowrap; will-change: transform; }
+.gauge { position: relative; width: 100%; height: 10px; border-radius: 4px; background: rgba(255,255,255,.12); margin: 4px 0 3px; }
+.gauge .band { position: absolute; top: -3px; bottom: -3px; left: 90%; right: 0; border-radius: 4px; background: rgba(198,239,110,.3); }
+.gauge i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 4px; background: var(--lime); transition: width 1.1s var(--ease); }
+.gauge.on i { width: 97.8%; }
+.pred-out { position: relative; margin-top: 20px; min-height: 64px; display: grid; grid-template-columns: auto 1fr auto auto auto auto; gap: 34px; align-items: center; border-radius: 22px; padding: 8px 14px 8px 32px; border: 1.5px dashed var(--line-2); transition: background .8s var(--ease), border-color .8s; }
+.pred-out > * { opacity: 0; transform: translateY(10px); transition: opacity .7s var(--ease), transform .9s var(--ease); }
+.pred-out .ph { position: absolute; inset: 0; display: flex; align-items: center; gap: 14px; padding-left: 30px; color: var(--faint); font-size: 18px; font-weight: 600; opacity: 1; transform: none; }
+.pred-out .ph i { width: 27px; height: 27px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font-family: var(--mono); font-style: normal; font-size: 13px; font-weight: 500; }
+.pred-out.on { background: var(--lime); border-color: var(--lime); }
+.pred-out.on > * { opacity: 1; transform: none; }
+.pred-out.on .ph { opacity: 0; }
+.pred-out.on > :nth-child(3) { transition-delay: .1s; } .pred-out.on > :nth-child(4) { transition-delay: .18s; } .pred-out.on > :nth-child(5) { transition-delay: .26s; } .pred-out.on > :nth-child(6) { transition-delay: .34s; } .pred-out.on > :nth-child(7) { transition-delay: .42s; }
+.pred-out .k { font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.pred-out .items { font-size: 18.5px; font-weight: 600; line-height: 1.35; }
+.pred-out .items em { font-style: normal; color: var(--green); }
+.pred-out .items .nw { white-space: nowrap; }
+.pred-out .m { display: grid; justify-items: start; line-height: 1.05; }
+.pred-out .m b { font-size: 28px; letter-spacing: -0.03em; }
+.pred-out .m small { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); opacity: .75; }
+.pred-out .next { font-weight: 600; font-size: 16px; background: var(--deep); color: #fff; border-radius: 999px; padding: 11px 20px; white-space: nowrap; }
+
+/* ==========================================================================
+   11 LIVE DEMO: the real website, opened with the same inputs
+   ========================================================================== */
+body.on-live .brand, body.on-live .section-name, body.on-live .counter, body.on-live .dots { opacity: 0; }
+.brand, .section-name, .counter, .dots { transition: opacity .5s var(--ease); }
+.live-frame { position: absolute; inset: 16px; border-radius: 26px; overflow: hidden; background: var(--paper); box-shadow: 0 40px 90px -40px rgba(20,45,28,.45), 0 0 0 1px rgba(20,35,25,.08); display: flex; flex-direction: column; cursor: auto; }
+.live-bar { height: 58px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 20px; background: #eef1e8; border-bottom: 1px solid var(--line); }
+.live-bar .d3 { display: flex; gap: 7px; }
+.live-bar .d3 i { width: 11px; height: 11px; border-radius: 50%; background: #d4dbcc; }
+.live-url { margin-left: 8px; height: 32px; border-radius: 9px; background: #fff; font-family: var(--mono); font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; padding: 0 12px; white-space: nowrap; }
+.live-url b { color: var(--ink); font-weight: 500; }
+.live-preset { flex: 1; min-width: 0; font-size: 13.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-preset em { font-style: normal; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); margin-right: 8px; }
+.live-btn { height: 38px; border-radius: 999px; padding: 0 16px; font-size: 14px; font-weight: 600; background: var(--deep); color: #fff; white-space: nowrap; transition: transform .3s var(--ease), background .3s; }
+.live-btn:hover { transform: translateY(-1px); }
+.live-btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line-2); }
+.live-body { position: relative; flex: 1; }
+.live-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
+.live-cover { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 14px; background: var(--bg); color: var(--muted); font-size: 16px; transition: opacity .6s var(--ease); }
+.live-cover.gone { opacity: 0; pointer-events: none; }
+/* live demo, step 0: QR invitation that slides away to reveal the website */
+.qr-gate { position: absolute; inset: 0; z-index: 5; background: var(--bg); display: grid; place-items: center; transition: transform 1s var(--ease-io), opacity .8s var(--ease); }
+.qr-gate::before { content: ""; position: absolute; right: -10%; top: -30%; width: 70%; height: 110%; background: radial-gradient(closest-side, rgba(198,239,110,.45), transparent); filter: blur(24px); animation: breathe 10s var(--ease-io) infinite alternate; }
+.s-live.web .qr-gate { transform: translateY(-102%); opacity: .4; pointer-events: none; }
+.qr-inner { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 90px; align-items: center; width: 1360px; }
+.qr-h { font-size: 104px; line-height: .98; letter-spacing: -0.05em; font-weight: 680; margin: 0 0 28px; }
+.qr-h .serif { font-size: 96px; }
+.qr-sub { font-size: 26px; line-height: 1.45; color: var(--ink-2); margin: 0 0 30px; max-width: 24em; }
+.qr-steps { display: flex; gap: 12px; margin-bottom: 40px; }
+.qr-steps span { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 10px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 18px; font-weight: 550; }
+.qr-steps i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--mono); font-size: 13px; background: var(--lime); color: var(--deep); }
+.qr-go { display: inline-flex; align-items: center; gap: 14px; height: 72px; padding: 0 36px; border-radius: 999px; background: var(--deep); color: #fff; font-size: 26px; font-weight: 620; letter-spacing: -0.02em; cursor: pointer; box-shadow: 0 20px 40px -20px rgba(20,45,28,.6); }
+.qr-go span { color: var(--lime); transition: transform .4s var(--ease); }
+.qr-go:hover span { transform: translateX(6px); }
+.in .qr-go { animation: nudge 2.4s 2s var(--ease-io) infinite; }
+@keyframes nudge { 0%, 70%, 100% { box-shadow: 0 20px 40px -20px rgba(20,45,28,.6), 0 0 0 0 rgba(198,239,110,.8); } 35% { box-shadow: 0 20px 40px -20px rgba(20,45,28,.6), 0 0 0 14px rgba(198,239,110,0); } }
+.qr-card { position: relative; width: 440px; padding: 34px 34px 22px; border-radius: 34px; background: var(--paper); border: 1px solid var(--line); box-shadow: var(--shadow-lg); text-align: center; }
+.qr-card img { display: block; width: 372px; height: 372px; border-radius: 10px; }
+.qr-card p { margin: 18px 0 0; font-family: var(--mono); font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.qr-scan { position: absolute; left: 30px; right: 30px; top: 34px; height: 4px; border-radius: 4px; background: var(--lime-2); box-shadow: 0 0 18px 4px rgba(178,224,79,.6); opacity: 0; }
+.in .qr-scan { animation: scan 2.8s 1.2s var(--ease-io) infinite; }
+@keyframes scan { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(368px); opacity: 0; } }
+.qr-c { position: absolute; width: 46px; height: 46px; border: 5px solid var(--green); }
+.qr-c.tl { left: 14px; top: 14px; border-right: 0; border-bottom: 0; border-radius: 16px 0 0 0; }
+.qr-c.tr { right: 14px; top: 14px; border-left: 0; border-bottom: 0; border-radius: 0 16px 0 0; }
+.qr-c.bl { left: 14px; bottom: 66px; border-right: 0; border-top: 0; border-radius: 0 0 0 16px; }
+.qr-c.br { right: 14px; bottom: 66px; border-left: 0; border-top: 0; border-radius: 0 0 16px 0; }
+.in .qr-c { animation: corners 2.8s 1s ease-in-out infinite; }
+@keyframes corners { 50% { transform: scale(.94); } }
+
+.live-cover i { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line-2); border-top-color: var(--green); animation: lspin .9s linear infinite; }
+@keyframes lspin { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   11a RESULTS: same case, three methods
+   ========================================================================== */
+.case { margin: 12px 0 0; font-size: 17px; color: var(--muted); }
+.case b { color: var(--ink-2); font-weight: 600; }
+.cmp { display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 20px; margin-top: 18px; }
+.cmp .card { padding: 14px 22px; border-radius: 24px; }
+.cmp .hd { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.cmp .hd .l { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 18px; background: var(--bg-2); flex: none; }
+.cmp .hd h4 { margin: 0; font-size: 21px; letter-spacing: -0.02em; line-height: 1.12; }
+.cmp .hd h4 small { display: block; font-size: 14px; font-weight: 450; letter-spacing: 0; color: var(--muted); margin-top: 2px; }
+.cmp .hd .vd { margin-left: auto; }
+.vd { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 5px 12px; white-space: nowrap; font-weight: 500; }
+.vd.mid { background: var(--amber-soft); color: var(--amber); }
+.vd.bad { background: var(--red-soft); color: var(--red); }
+.vd.ok { background: var(--lime); color: var(--deep); }
+.cA { display: grid; grid-template-rows: auto 1fr auto; }
+.cA .body { display: grid; grid-template-columns: 500px minmax(0, 1fr); gap: 16px; }
+.fan { position: relative; height: 306px; align-self: center; }
+.fan .shot { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 820 / 459; border-radius: 14px; overflow: hidden; background: #0e0e0e; box-shadow: 0 18px 40px -16px rgba(20, 35, 25, .55); cursor: zoom-in; transform-origin: 50% 0; transition: transform .8s var(--ease), filter .8s var(--ease); }
+.fan .shot[data-r="0"] { z-index: 3; }
+.fan .shot[data-r="1"] { z-index: 2; transform: translateY(-13px) scale(.95); filter: brightness(.6); cursor: pointer; }
+.fan .shot[data-r="2"] { z-index: 1; transform: translateY(-26px) scale(.9); filter: brightness(.4); cursor: pointer; }
+.fan .shot.back { animation: toBack .8s var(--ease); }
+@keyframes toBack { 0% { opacity: 1; } 30% { opacity: 0; } 100% { opacity: 1; } }
+.fan .im { position: relative; display: block; }
+.fan .im img { display: block; width: 100%; height: auto; }
+.fan .hl { position: absolute; left: .8%; right: 3.6%; border: 2.5px solid var(--lime); border-radius: 8px; box-shadow: 0 0 0 4px rgba(198, 239, 110, .18); opacity: 0; transition: opacity .6s var(--ease) 1.1s; }
+.in .fan .hl { opacity: 1; }
+.fan .zm { position: absolute; right: 10px; top: 10px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #e8eee4; background: rgba(255, 255, 255, .14); border-radius: 999px; padding: 3px 10px; opacity: 0; transition: opacity .4s; }
+.fan .shot[data-r="0"] .zm { opacity: 1; }
+.rrows { display: grid; grid-template-rows: repeat(3, 1fr); gap: 4px; }
+.rrow { padding: 6px 12px; border-radius: 14px; border: 1px solid transparent; display: grid; align-content: center; gap: 3px; transition: background .5s var(--ease), border-color .5s var(--ease); }
+.rrow.on { background: var(--bg-2); border-color: var(--line); }
+.rrow .rtop { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.rrow .rtop .rn { color: var(--ink); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.rrow .rtop i { font-style: normal; color: var(--green); }
+.rrow .rpts { display: flex; align-items: baseline; gap: 6px; }
+.rrow .rpts b { font-size: 29px; letter-spacing: -0.03em; line-height: 1.05; }
+.rrow .rpts span { font-size: 15px; color: var(--muted); }
+.rrow .rpts em { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 15px; color: var(--amber); }
+.rbar { display: block; height: 7px; border-radius: 99px; background: var(--line); position: relative; overflow: hidden; }
+.rbar i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); background: var(--amber); border-radius: 99px; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.2s var(--ease) var(--d, .8s); }
+.in .rbar i { transform: none; }
+.rrow p { margin: 1px 0 0; font-size: 14px; white-space: nowrap; line-height: 1.32; color: var(--ink-2); }
+.rrow p b { font-weight: 600; }
+.cA .verdict { margin: 12px 0 0; padding-top: 11px; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.42; color: var(--ink-2); }
+.cA .verdict b { color: var(--ink); }
+.cmp .side { display: grid; grid-template-rows: auto 1fr; gap: 12px; }
+.gout { margin: 0; padding: 10px 18px; border-radius: 14px; background: #0f1f16; color: #d5e3cf; font-family: var(--mono); font-size: 14px; line-height: 1.45; white-space: pre; overflow: hidden; }
+.gout .k { color: #8fa58b; }
+.gout .s { color: #e3b866; }
+.gout .t { color: #fff; }
+.gout .f { color: #ff9d86; font-weight: 600; }
+.cC { background: var(--deep); color: #fff; border-color: transparent; display: grid; align-content: start; }
+.cC .hd .l { background: var(--lime); color: var(--deep); }
+.cC .hd h4 small { color: #a9bca4; }
+.cC ul { list-style: none; margin: 0; padding: 0; }
+.cC li { display: flex; justify-content: space-between; font-size: 17px; padding: 1px 0; border-bottom: 1px solid rgba(255, 255, 255, .09); }
+.cC li em { font-style: normal; font-family: var(--mono); font-size: 16px; color: var(--lime); }
+.cC .tot { display: flex; align-items: baseline; gap: 20px; margin-top: 7px; }
+.cC .tot b { font-size: 26px; letter-spacing: -0.03em; line-height: 1.1; }
+.cC .tot b i { font-style: normal; color: var(--lime); font-size: 20px; margin-left: 4px; }
+.cC .tot b small { font-size: 14px; font-weight: 450; color: #a9bca4; margin-left: 4px; }
+.cC .tot .g { margin-left: auto; font-family: var(--mono); font-size: 12.5px; color: var(--lime); text-align: right; line-height: 1.35; }
+.cC .fine { margin: 5px 0 0; font-size: 13px; white-space: nowrap; line-height: 1.35; color: #8fa58b; }
+.lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; align-content: center; gap: 14px; background: rgba(10, 18, 13, .84); opacity: 0; pointer-events: none; transition: opacity .35s var(--ease); cursor: zoom-out; }
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox img { width: min(88vw, 1230px); max-height: 80vh; object-fit: contain; border-radius: 14px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); transform: scale(.96); transition: transform .45s var(--ease); }
+.lightbox.open img { transform: none; }
+.lightbox p { margin: 0; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: #cfdccb; }
+
+/* ==========================================================================
+   11b METRICS scoreboard
+   ========================================================================== */
+.met-grid { display: grid; grid-template-columns: 372px 1fr; gap: 24px; }
+.mth { display: grid; grid-template-rows: repeat(3, 1fr); gap: 12px; }
+.mth .card { padding: 18px 22px; display: grid; grid-template-columns: 46px 1fr; gap: 3px 14px; align-content: center; }
+.mth .card .l { grid-row: span 3; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-weight: 700; font-size: 20px; background: var(--bg-2); }
+.mth .card h4 { margin: 0; font-size: 21px; letter-spacing: -0.02em; }
+.mth .card p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.4; }
+.mth .card .o { font-style: normal; font-size: 15.5px; font-weight: 600; line-height: 1.35; margin-top: 4px; }
+.o.mid { color: var(--amber); } .o.bad { color: var(--red); } .o.ok { color: var(--lime); }
+.mth .card.c { background: var(--deep); color: #fff; border-color: transparent; }
+.mth .card.c .l { background: var(--lime); color: var(--deep); }
+.mth .card.c p { color: #b9c8b6; }
+.matrix { padding: 4px 22px 8px; }
+.matrix table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.matrix col.m { width: 33%; }
+.matrix th, .matrix td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+.matrix th { font-size: 16px; font-weight: 650; padding-top: 16px; }
+.matrix th.c { color: var(--green); }
+.matrix td.c, .matrix th.c { background: var(--lime-soft); }
+.matrix td:first-child, .matrix th:first-child { text-align: left; }
+.matrix td:first-child b { display: block; font-size: 18px; letter-spacing: -0.01em; }
+.matrix td:first-child span { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); margin-top: 2px; }
+.matrix tr:last-child td { border-bottom: 0; }
+.matrix td .v { display: block; font-size: 21px; font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease) var(--d, 1s), transform .7s var(--ease) var(--d, 1s); }
+.in .matrix td .v { opacity: 1; transform: none; }
+.matrix td small { display: block; font-size: 13.5px; line-height: 1.3; color: var(--muted); margin-top: 3px; }
+.v.ok { color: var(--green); } .v.bad { color: var(--red); } .v.mid { color: var(--amber); }
+
+/* ==========================================================================
+   12 CHALLENGES
+   ========================================================================== */
+.chal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 4px; }
+.ch { padding: 24px 28px 24px; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 8px; min-height: 340px; }
+.ch .n { font-family: var(--mono); font-size: 14px; color: var(--green); letter-spacing: .08em; }
+.ch h3 { margin: 0; font-size: 27px; letter-spacing: -0.03em; line-height: 1.12; }
+.ch .k { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 3px; }
+.ch .prob { font-size: 18.5px; line-height: 1.45; color: var(--ink-2); }
+.ch .arrow { width: 30px; height: 30px; border-radius: 50%; background: var(--bg-2); display: grid; place-items: center; color: var(--green); font-size: 14px; }
+.ch .resp { font-size: 18.5px; line-height: 1.45; background: var(--lime-soft); border-radius: 16px; padding: 14px 16px; color: #26481a; }
+.ch .resp .k { color: var(--green); }
+.neq { margin-top: 14px; display: flex; justify-content: center; align-items: center; gap: 22px; font-size: 31px; font-weight: 620; letter-spacing: -0.03em; background: var(--deep); color: #fff; border-radius: 22px; padding: 12px 26px; }
+.neq .sym { font-size: 52px; color: var(--lime); font-weight: 400; display: inline-block; transform: scale(0) rotate(-180deg); transition: transform 1s var(--ease-back) 1.3s; }
+.in .neq .sym { transform: none; }
+.neq em { font-family: var(--serif); font-weight: 400; color: var(--lime); }
+
+/* ==========================================================================
+   13 CONCLUSION
+   ========================================================================== */
+.road { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 8px; }
+.road .rail { position: absolute; left: 22px; right: calc((100% - 64px) / 5 - 22px); top: 21px; height: 3px; background: var(--line-2); border-radius: 3px; }
+.road .rail i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: var(--green); border-radius: 3px; }
+.stop { position: relative; display: grid; gap: 8px; align-content: start; }
+.stop .dotc { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-size: 19px; position: relative; z-index: 1; transform: scale(0); transition: transform .7s var(--ease-back) var(--d); }
+.in .stop .dotc { transform: none; }
+.stop.next .dotc { background: var(--paper); border: 2px dashed var(--green); color: var(--green); font-family: var(--mono); font-size: 13px; }
+.stop h4 { margin: 4px 0 0; font-size: 22px; letter-spacing: -0.02em; }
+.stop p { margin: 0; font-size: 15.5px; color: var(--muted); line-height: 1.45; }
+.stop.next p { color: var(--ink-2); }
+.stop .st { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+.stop.next .st { color: var(--amber); }
+.concl { display: grid; margin-top: 30px; }
+.final { background: var(--deep); color: #fff; border-color: transparent; display: grid; align-content: center; gap: 12px; padding: 26px 34px; }
+.final .stmt { margin: 0; font-size: 19px; color: #cfdccb; }
+.final .stmt b { color: #fff; font-weight: 600; }
+.final .rq { margin: 0; font-size: 31px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 560; }
+.final .rq em { font-family: var(--serif); font-weight: 400; color: var(--lime); }
+.final { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; column-gap: 34px; padding: 30px 36px; }
+.final .lead { display: grid; gap: 12px; }
+.final .ans { display: grid; gap: 6px; padding: 20px 24px; border-radius: 20px; background: rgba(198, 239, 110, .1); border: 1px solid rgba(198, 239, 110, .35); }
+.final .ans .k { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #a9bca4; }
+.final .ans b { font-size: 42px; line-height: 1; letter-spacing: -0.03em; color: var(--lime); }
+.final .ans p { margin: 0; font-size: 19px; line-height: 1.4; color: #e6efe2; }
+
+/* ==========================================================================
+   BACKUP A / B
+   ========================================================================== */
+.s-backup .badge-b { position: absolute; right: 120px; top: 128px; }
+.model { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 18px; }
+.mrow { padding: 18px 26px; display: grid; gap: 8px; align-content: start; }
+.mrow .k { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.mrow .eq { font-size: 27px; }
+.mrow p { margin: 0; color: var(--muted); font-size: 15px; }
+.mrow.obj { background: var(--deep); color: #fff; border-color: transparent; }
+.mrow.obj .k { color: var(--lime); }
+.mrow.obj .eq { font-size: 44px; color: var(--lime); }
+.ver-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.term { background: #0f1f16; color: #d5e3cf; border-radius: 22px; overflow: hidden; font-family: var(--mono); font-size: 15px; }
+.term-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: rgba(255,255,255,.05); }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.18); }
+.term-bar span { margin-left: 10px; font-size: 12px; color: #8fa58b; }
+.term-body { padding: 18px 22px 20px; display: grid; gap: 7px; }
+.term-body div { display: grid; grid-template-columns: 210px 1fr; }
+.term-body div span:first-child { color: #8fa58b; }
+.term-body .fill { color: #6d8268; }
+.term-body .set { color: var(--lime); }
+.clog { margin: 0 22px 20px; padding: 14px 16px; border-radius: 14px; background: rgba(0,0,0,.28); font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: #a9bca4; white-space: pre; overflow: hidden; }
+.clog b { color: var(--lime); font-weight: 500; }
+.clog i { font-family: var(--sans); font-size: 12px; color: #7f957b; }
+.verify { display: grid; gap: 12px; }
+.verify .eqs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.verify .eqs .card { padding: 16px; display: grid; gap: 6px; justify-items: start; }
+.verify .eqs .eq { font-size: 22px; }
+.verify .eqs small { font-size: 13px; color: var(--muted); }
+.verify .eqs .val { font-size: 26px; letter-spacing: -0.03em; color: var(--green); line-height: 1; }
+.checks .pass { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--green); background: var(--lime-soft); border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
+.checks { padding: 8px 24px; }
+.checks div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.checks div:last-child { border-bottom: 0; }
+.checks .eq { font-size: 17px; color: var(--muted); }
+
+/* ==========================================================================
+   THANK YOU
+   ========================================================================== */
+.s-ty .glow { position: absolute; left: -18%; top: -45%; width: 90%; height: 100%; background: radial-gradient(closest-side, rgba(198,239,110,.45), transparent); filter: blur(24px); animation: breathe 10s var(--ease-io) infinite alternate; }
+.ty-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; height: 100%; align-items: center; }
+.ty-h1 { font-size: 140px; line-height: .95; letter-spacing: -0.055em; font-weight: 680; margin: 0 0 34px; }
+.ty-h1 .serif { font-size: 112px; letter-spacing: -0.035em; }
+.ty-q { display: inline-flex; align-items: center; gap: 18px; padding: 16px 30px 16px 18px; border-radius: 999px; background: var(--deep); color: #fff; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 34px; }
+.ty-q .bub { width: 58px; height: 44px; border-radius: 22px 22px 22px 6px; background: var(--lime); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.ty-q .bub i { width: 8px; height: 8px; border-radius: 50%; background: var(--deep); }
+.in .ty-q .bub i { animation: typing 1.2s 1.4s ease-in-out infinite; }
+.in .ty-q .bub i:nth-child(2) { animation-delay: 1.55s; }
+.in .ty-q .bub i:nth-child(3) { animation-delay: 1.7s; }
+@keyframes typing { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-6px); opacity: 1; } }
+.ty-q span { color: #b9c8b6; font-weight: 450; }
+.ty-art { position: relative; height: 640px; }
+.ty-art .float { position: absolute; inset: 0; }
+.ty-art svg { width: 100%; height: 100%; overflow: visible; }
+.ty-ring { transform-box: fill-box; transform-origin: 50% 50%; }
+.in .ty-ring { animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ty-drop { transform: translateY(-420px); opacity: 0; transition: transform 1.05s var(--ease-back) var(--d), opacity .25s var(--d); }
+.in .ty-drop { transform: none; opacity: 1; }
+.ty-bag { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(.6); opacity: 0; transition: transform .9s var(--ease-back) .3s, opacity .4s .3s; }
+.in .ty-bag { transform: none; opacity: 1; }
+.ty-rcpt { transform: translate(-60px, 40px) rotate(-14deg) scale(.6); opacity: 0; transform-box: fill-box; transform-origin: 0 50%; transition: transform 1s var(--ease-back) 2.2s, opacity .4s 2.2s; }
+.in .ty-rcpt { transform: none; opacity: 1; }
+.ty-spark { transform-box: fill-box; transform-origin: 50% 50%; opacity: 0; }
+.in .ty-spark { animation: twinkle 2.6s var(--d) ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 45% { opacity: 1; transform: scale(1) rotate(45deg); } }
+.confetti { position: absolute; left: 50%; top: 40%; pointer-events: none; }
+.confetti i { position: absolute; width: 12px; height: 18px; border-radius: 3px; background: var(--c); opacity: 0; }
+.confetti i.r { width: 13px; height: 13px; border-radius: 50%; }
+.in .confetti i { animation: burst 2.4s var(--d) cubic-bezier(.2,.8,.3,1) both; }
+@keyframes burst { 0% { opacity: 0; transform: translate(0,0) rotate(0) scale(.4); } 8% { opacity: 1; } 55% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 120px)) rotate(calc(var(--r) * 2)) scale(1); } }
+.ty-foot { display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--green); }
+.ty-foot .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
+.ty-foot .brand-mark svg { width: 22px; height: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; transition-delay: 0s !important; }
+}
+</style>
+
+<main class="stage" id="stage" aria-roledescription="carousel" aria-label="Nutriqo presentation">
+
+<!-- ======================================================== 01 TITLE -->
+<section class="slide s-title" data-name="Title" aria-roledescription="slide">
+  <div class="glow"></div>
+  <div class="pad">
+    <div class="title-grid">
+      <div>
+        <div class="lockup rv" style="--d:.05s">
+          <span class="brand-mark"><svg viewBox="0 0 64 64"><circle cx="30" cy="34" r="15" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="46" cy="17" r="6" fill="currentColor"/></svg></span>
+          <b>nutriqo<span class="dot">.</span></b>
+        </div>
+        <h1 class="title-h1">
+          <span class="line"><span class="split" style="--d:.15s">Can Mathematics</span></span>
+          <span class="line"><span class="split" style="--d:.22s">Optimize</span></span>
+          <span class="line"><span class="split serif accent" style="--d:.29s">What We Eat?</span></span>
+        </h1>
+        <p class="strap rv" style="--d:.5s">LLM-Assisted Campus Food Optimization Using MILP and COPT</p>
+        <p class="label rv" style="--d:.6s;margin-bottom:14px">AIE1901 — AI Exploration: LLM for Optimization</p>
+        <div class="members rv" style="--d:.7s"><span>Michalentz_</span><span class="anon" aria-label="Name hidden">Team Member</span><span class="anon" aria-label="Name hidden">Team Member</span><span class="anon" aria-label="Name hidden">Team Member</span></div>
+        <div class="kw rv" style="--d:.85s"><span>Artificial Intelligence</span><span>Mathematical Optimization</span><span>Campus Food</span></div>
+      </div>
+      <div class="shot-wrap">
+        <div class="shot"><div class="float">
+          <div class="browser">
+            <div class="browser-bar"><i></i><i></i><i></i><span>nutriqo · v5.0 · Overview</span></div>
+            <img src="assets/hero.jpg" alt="Nutriqo website overview page" width="1440" height="860" />
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 02 PROBLEM -->
+<section class="slide s-prob" data-name="Problem identification" aria-roledescription="slide">
+  <div class="pad">
+    <p class="label rv" style="--d:.05s">Problem identification</p>
+    <h2 class="h2"><span class="line"><span class="split" style="--d:.1s">Same Budget. Different Priorities.</span></span><span class="line"><span class="split serif accent" style="--d:.18s">Different Answers.</span></span></h2>
+    <p class="intro rv" style="--d:.3s">Imagine two students shopping at Lawson. Both have a budget of ¥20 RMB, but their objectives are different.</p>
+    <div class="vs-grid">
+      <article class="card student a pop" style="--d:.4s">
+        <div>
+          <span class="who">Student A</span>
+          <div class="yen">¥20<small>budget</small></div>
+          <h3>Most Items</h3>
+          <p>Objective: purchase as many products as possible.</p>
+        </div>
+        <svg class="illus" viewBox="0 0 250 210" aria-hidden="true">
+          <!-- items dropping into the basket -->
+          <g class="drop" style="--d:.9s"><path d="M70 120 l20 -34 l20 34 z" fill="#fff" stroke="#14291c" stroke-width="2"/><rect x="80" y="108" width="20" height="12" fill="#14291c"/></g>
+          <g class="drop" style="--d:1.0s"><rect x="112" y="78" width="26" height="44" rx="6" fill="#e2703a"/><rect x="112" y="86" width="26" height="8" fill="#fbe7d3"/></g>
+          <g class="drop" style="--d:1.1s"><path d="M146 122 q-4 -36 8 -46 h26 q12 10 8 46 z" fill="#3a77c4"/><rect x="152" y="92" width="30" height="10" rx="3" fill="#fff" opacity=".7"/></g>
+          <g class="drop" style="--d:1.2s"><rect x="186" y="88" width="22" height="34" rx="3" fill="#13a07a"/><rect x="194" y="80" width="5" height="10" fill="#14291c"/></g>
+          <g class="drop" style="--d:1.3s"><circle cx="58" cy="114" r="12" fill="#c6ef6e" stroke="#2f6a43" stroke-width="2"/></g>
+          <g class="drop" style="--d:1.4s"><rect x="96" y="64" width="34" height="18" rx="9" fill="#fbe7d3" stroke="#e2703a" stroke-width="2"/></g>
+          <g class="drop" style="--d:1.5s"><path d="M150 72 l14 -22 l14 22 z" fill="#fff" stroke="#14291c" stroke-width="2"/><rect x="157" y="64" width="14" height="8" fill="#14291c"/></g>
+          <!-- basket -->
+          <path d="M60 64 q65 -70 130 0" fill="none" stroke="#2f6a43" stroke-width="7" stroke-linecap="round" opacity=".0"/>
+          <path d="M34 120 h182 l-20 80 h-142 z" fill="#2f6a43"/>
+          <path d="M34 120 h182" stroke="#14291c" stroke-width="10" stroke-linecap="round"/>
+          <g stroke="#c6ef6e" stroke-width="2" opacity=".5"><path d="M60 132 l10 60"/><path d="M90 132 l4 60"/><path d="M125 132 v60"/><path d="M160 132 l-4 60"/><path d="M190 132 l-10 60"/></g>
+        </svg>
+      </article>
+      <div class="vs">vs</div>
+      <article class="card student b pop" style="--d:.5s">
+        <div>
+          <span class="who">Student B</span>
+          <div class="yen">¥20<small>budget</small></div>
+          <h3>High Protein</h3>
+          <p>Objective: maximize the protein-focused basket score.</p>
+        </div>
+        <svg class="illus" viewBox="0 0 250 210" aria-hidden="true">
+          <ellipse cx="125" cy="196" rx="110" ry="9" fill="#000" opacity=".25"/>
+          <!-- drumstick -->
+          <g class="drop" style="--d:1.0s"><path d="M30 150 q-10 -60 45 -70 q40 0 38 38 q-4 40 -50 42 l-12 18 a10 10 0 1 1 -14 -6 a10 10 0 1 1 -7 -22z" fill="#c9824a"/><path d="M45 128 q10 -30 40 -34" stroke="#e8b07c" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/></g>
+          <!-- milk carton -->
+          <g class="drop" style="--d:1.15s"><path d="M128 96 l14 -22 h36 l14 22 v96 h-64 z" fill="#fff"/><path d="M128 96 h64" stroke="#c6ef6e" stroke-width="4"/><rect x="138" y="124" width="44" height="30" rx="6" fill="#3a77c4"/><text x="160" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#fff">MILK</text></g>
+          <!-- eggs -->
+          <g class="drop" style="--d:1.3s"><ellipse cx="212" cy="172" rx="17" ry="22" fill="#fbe7d3"/><ellipse cx="206" cy="166" rx="5" ry="8" fill="#fff" opacity=".7"/></g>
+          <g class="drop" style="--d:1.4s"><ellipse cx="104" cy="178" rx="15" ry="19" fill="#f5f6ef"/></g>
+          <!-- protein tag -->
+          <g class="drop" style="--d:1.6s"><rect x="160" y="20" width="80" height="34" rx="17" fill="#c6ef6e"/><text x="200" y="42" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600" fill="#14291c">+ pro</text></g>
+        </svg>
+      </article>
+    </div>
+    <div class="question rv" style="--d:.9s">
+      <div class="same"><b>Same budget</b> →<br />different optimization objectives</div>
+      <p>How can we determine the <em>optimal combination</em> of campus food products under different user objectives and purchasing constraints?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 03 EXPLOSION -->
+<section class="slide s-ce" data-name="Why optimization?" aria-roledescription="slide">
+  <div class="pad">
+    <p class="label rv" style="--d:.05s">Why is optimization necessary?</p>
+    <h2 class="h2"><span class="line"><span class="split" style="--d:.1s">The Challenge of <span class="serif accent">Combinatorial Explosion</span></span></span></h2>
+    <div class="ce-grid" style="margin-top:30px">
+      <div>
+        <div class="chain rv" style="--d:.3s">
+          <div><span class="lbl">Each product</span><tex>x_i \in \{0,1,2\}</tex></div>
+          <span class="arr">→</span>
+          <div><span class="lbl">N products</span><tex>3^N</tex></div>
+          <span class="arr">→</span>
+          <div><span class="lbl">Lawson, N = 388</span><tex>3^{388}</tex></div>
+        </div>
+        <div class="giant rv" style="--d:.45s">1.33<span class="x">×</span>10<sup class="count" data-to="185" data-dur="2200">0</sup></div>
+        <p class="cap rv" style="--d:.6s;margin:0">Theoretical search space before applying constraints: 388 products, each bought 0, 1 or 2 times.</p>
+      </div>
+      <div class="rv" style="--d:.4s">
+        <svg class="ce-chart" id="ceChart" viewBox="0 0 600 290" aria-label="Number of combinations grows as 3 to the power N, reaching 10 to the 185 at N equals 388"></svg>
+      </div>
+    </div>
+    <div class="methods">
+      <article class="card method bad pop" style="--d:.7s"><span class="tag">Infeasible at this scale</span><h3>Brute Force</h3><svg class="mill" id="mBrute" viewBox="0 0 284 56" aria-hidden="true"></svg><p>Checks every basket one by one. With 3³⁸⁸ ≈ 10¹⁸⁵ of them, it would never finish.</p></article>
+      <article class="card method mid pop" style="--d:.8s"><span class="tag">No guarantee</span><h3>Greedy Algorithm</h3><svg class="mill" id="mGreedy" viewBox="0 0 284 56" aria-hidden="true"></svg><p>Grabs the best points-per-¥ item and never looks back. In our ¥25 test it got stuck at ¥23.99.</p></article>
+      <article class="card method dp pop" style="--d:.9s"><span class="tag">Exact, but rigid</span><h3>Dynamic Programming</h3><svg class="mill" id="mDP" viewBox="0 0 284 56" aria-hidden="true"></svg><p>Fills a best-basket table, budget by budget. Exact on our ¥25 test, but every new rule multiplies the table.</p></article>
+      <article class="card method best pop" style="--d:1s"><span class="tag">Can prove optimality</span><h3>MILP + COPT</h3><svg class="mill" id="mMilp" viewBox="0 0 284 56" aria-hidden="true"></svg><p>Bounds cut whole branches at once, and new rules are just new lines. Proved our ¥25 basket optimal in 0.1 s.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 04 DATA -->
+<section class="slide s-data" data-name="Data collection" aria-roledescription="slide">
+  <div class="pad">
+    <p class="label rv" style="--d:.05s">Data collection</p>
+    <h2 class="h2"><span class="line"><span class="split" style="--d:.1s">Three Food Sources. <span class="serif accent">One Optimization Database.</span></span></span></h2>
+    <div class="data-top" style="margin-top:30px">
+      <div class="card pop" style="--d:.3s">
+        <p class="card-title">Working dataset · listings per source</p>
+        <div class="bars">
+          <div class="bar-row"><div class="nm">Tmall Campus<small>天猫校园</small></div><div class="track"><i class="grow-x" style="--c:var(--src-T);--w:100%;--d:.5s"></i></div><b class="count" data-to="754">0</b></div>
+          <div class="bar-row"><div class="nm">FamilyMart<small>全家</small></div><div class="track"><i class="grow-x" style="--c:var(--src-M);--w:51.5%;--d:.6s"></i></div><b class="count" data-to="388">0</b></div>
+          <div class="bar-row"><div class="nm">Lawson<small>罗森</small></div><div class="track"><i class="grow-x" style="--c:var(--src-L);--w:35.7%;--d:.7s"></i></div><b class="count" data-to="269">0</b></div>
+        </div>
+        <p class="cap" style="margin:12px 0 0;font-size:12.5px">Team working dataset, excluding Fanfou.</p>
+      </div>
+      <div class="card total pop" style="--d:.4s">
+        <p class="card-title">Total listings</p>
+        <div><b class="count" data-to="1411">0</b><br /><span>across three campus food sources</span></div>
+      </div>
+      <div class="card pop" style="--d:.5s">
+        <p class="card-title">Information collected</p>
+        <div class="fields"><span>Product name</span><span>Price</span><span>Category</span><span>Shop</span><span>Calories</span><span>Protein</span><span>Fat</span><span>Carbohydrates</span><span>Serving size</span></div>
+      </div>
+    </div>
+    <div class="card rv" style="--d:.7s;margin-top:18px;padding:22px 28px 24px">
+      <p class="card-title">Data preprocessing</p>
+      <div class="flow">
+        <div class="rail"><i class="grow-x" style="--d:.9s"></i><b></b></div>
+        <div class="st"><h4><i>1</i>Raw Data</h4><ul><li>Store listings</li></ul></div>
+        <div class="st"><h4><i>2</i>Filtering</h4><ul><li>Exclude alcoholic products</li><li>Exclude non-food products</li><li>Remove products without valid prices</li></ul></div>
+        <div class="st"><h4><i>3</i>Standardization</h4><ul><li>Nutrition per purchasable unit</li><li>Keep original Chinese names</li><li>Add English translations</li><li>Mark verified vs. estimated values</li></ul></div>
+        <div class="st"><h4><i>✓</i>Optimization Database</h4><ul><li>Ready for the model</li></ul></div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+<!-- ======================================================== 04b DATA SOURCES -->
+<section class="slide s-srcs" data-name="Data sources" aria-roledescription="slide">
+  <div class="pad">
+    <p class="label rv" style="--d:.05s">Where the data came from</p>
+    <h2 class="h2"><span class="line"><span class="split" style="--d:.1s">Real Shelves. <span class="serif accent">Real Screens.</span></span></span></h2>
+    <div class="srcs">
+
+      <!-- 1 · live photos -->
+      <div class="card src pop" style="--d:.3s">
+        <div class="ill">
+          <svg viewBox="0 0 420 236" aria-hidden="true">
+            <!-- product pack -->
+            <g transform="translate(58 56)">
+              <rect width="104" height="136" rx="14" fill="#fff" stroke="var(--line-2)" stroke-width="2"/>
+              <rect width="104" height="40" rx="14" fill="var(--src-T)"/><rect y="26" width="104" height="14" fill="var(--src-T)"/>
+              <circle cx="52" cy="82" r="22" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+              <rect x="22" y="114" width="60" height="7" rx="3.5" fill="var(--line-2)"/>
+            </g>
+            <!-- price tag -->
+            <g transform="translate(130 176) rotate(-8)">
+              <rect width="74" height="34" rx="9" fill="var(--lime)"/>
+              <text x="37" y="23" text-anchor="middle" font-family="var(--mono)" font-size="16" font-weight="700" fill="var(--deep)">¥8.90</text>
+            </g>
+            <!-- nutrition label -->
+            <g transform="translate(212 46)">
+              <rect width="112" height="144" rx="8" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+              <text x="12" y="24" font-family="var(--sans)" font-size="14" font-weight="700" fill="var(--ink)">营养成分表</text>
+              <rect x="12" y="32" width="88" height="3" fill="var(--ink)"/>
+              <rect class="ph-row" style="--d:.9s"  x="12" y="48"  width="88" height="7" rx="3" fill="var(--line-2)"/>
+              <rect class="ph-row" style="--d:1s"   x="12" y="66"  width="70" height="7" rx="3" fill="var(--green)"/>
+              <rect class="ph-row" style="--d:1.1s" x="12" y="84"  width="80" height="7" rx="3" fill="var(--line-2)"/>
+              <rect class="ph-row" style="--d:1.2s" x="12" y="102" width="56" height="7" rx="3" fill="var(--line-2)"/>
+              <rect class="ph-row" style="--d:1.3s" x="12" y="120" width="74" height="7" rx="3" fill="var(--line-2)"/>
+            </g>
+            <!-- focus brackets -->
+            <g class="ph-br" style="--d:.7s" fill="none" stroke="var(--green)" stroke-width="4" stroke-linecap="round">
+              <path d="M198 54v-20h20M318 34h20v20M338 182v20h-20M218 202h-20v-20"/>
+            </g>
+            <!-- camera badge -->
+            <g transform="translate(352 22)">
+              <rect width="48" height="36" rx="10" fill="var(--deep)"/>
+              <circle cx="24" cy="19" r="9" fill="none" stroke="var(--lime)" stroke-width="3"/>
+              <rect x="8" y="-4" width="14" height="6" rx="2" fill="var(--deep)"/>
+            </g>
+            <rect class="ph-flash" width="420" height="236"/>
+          </svg>
+        </div>
+        <div class="txt">
+          <h3>Live Photos <small>实拍照片</small></h3>
+          <p>Shelf prices and nutrition labels, photographed in store.</p>
+        </div>
+      </div>
+
+      <!-- 2 · videos -->
+      <div class="card src pop" style="--d:.42s">
+        <div class="ill">
+          <svg viewBox="0 0 420 236" aria-hidden="true">
+            <rect x="30" y="22" width="360" height="192" rx="16" fill="var(--deep)"/>
+            <clipPath id="vdClip"><rect x="30" y="22" width="360" height="192" rx="16"/></clipPath>
+            <g clip-path="url(#vdClip)">
+              <g class="vd-pan">
+                <!-- two identical 200px shelf tiles, repeated so the pan loops seamlessly -->
+                <g id="vdShelf">
+                  <rect x="30" y="112" width="200" height="6" fill="#2c4a37"/>
+                  <rect x="30" y="178" width="200" height="6" fill="#2c4a37"/>
+                  <rect x="44"  y="66"  width="34" height="46" rx="6" fill="var(--src-T)"/>
+                  <rect x="88"  y="80"  width="28" height="32" rx="6" fill="var(--lime)"/>
+                  <rect x="126" y="60"  width="38" height="52" rx="6" fill="var(--src-L)"/>
+                  <rect x="174" y="76"  width="44" height="36" rx="6" fill="#e8d9a8"/>
+                  <rect x="50"  y="140" width="40" height="38" rx="6" fill="var(--src-M)"/>
+                  <rect x="100" y="128" width="30" height="50" rx="6" fill="#e8d9a8"/>
+                  <rect x="140" y="146" width="36" height="32" rx="6" fill="var(--src-T)"/>
+                  <rect x="186" y="134" width="32" height="44" rx="6" fill="var(--lime)"/>
+                </g>
+                <use href="#vdShelf" x="200"/><use href="#vdShelf" x="400"/>
+              </g>
+            </g>
+            <!-- REC + timer -->
+            <circle class="vd-rec" cx="52" cy="44" r="7" fill="#ff4d3d"/>
+            <text x="66" y="49" font-family="var(--mono)" font-size="14" font-weight="700" fill="#fff" letter-spacing="1.5">REC</text>
+            <!-- timeline -->
+            <rect x="52" y="198" width="316" height="5" rx="2.5" fill="rgba(255,255,255,.2)"/>
+            <rect class="vd-bar" x="52" y="198" width="316" height="5" rx="2.5" fill="var(--lime)"/>
+            <!-- play -->
+            <circle cx="350" cy="50" r="18" fill="rgba(255,255,255,.14)"/>
+            <path d="M344 40l16 10-16 10z" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="txt">
+          <h3>Videos <small>实拍视频</small></h3>
+          <p>Shelf walk-throughs, so no product or price is missed.</p>
+        </div>
+      </div>
+
+      <!-- 3 · WeChat mini-programs -->
+      <div class="card src pop" style="--d:.54s">
+        <div class="ill">
+          <svg viewBox="0 0 420 236" aria-hidden="true">
+            <!-- WeChat logo -->
+            <g class="wx-logo">
+              <rect x="34" y="62" width="112" height="112" rx="26" fill="#07c160"/>
+              <g class="wx-b1">
+                <path d="M78 84c-19 0-34 12.5-34 28 0 8.6 4.7 16.3 12 21.4l-3 9.6 11.2-5.6c4.2 1.3 8.8 2 13.8 2 19 0 34-12.5 34-28s-15-28-34-28z" fill="#fff"/>
+                <circle cx="67" cy="105" r="4.2" fill="#07c160"/><circle cx="89" cy="105" r="4.2" fill="#07c160"/>
+              </g>
+              <g class="wx-b2">
+                <path d="M108 113c-16.5 0-29.5 10.7-29.5 24s13 24 29.5 24c3.8 0 7.4-.6 10.7-1.6l9.2 4.6-2.5-8c5.9-4.4 9.6-11 9.6-19 0-13.3-13-24-29.5-24z" fill="#fff" stroke="#07c160" stroke-width="3.5"/>
+                <circle cx="99" cy="131" r="3.6" fill="#07c160"/><circle cx="117" cy="131" r="3.6" fill="#07c160"/>
+              </g>
+            </g>
+            <!-- phone with mini-program menu -->
+            <g transform="translate(196 14)">
+              <rect width="178" height="236" rx="24" fill="#fff" stroke="var(--ink)" stroke-width="3"/>
+              <rect x="64" y="10" width="50" height="7" rx="3.5" fill="var(--ink)"/>
+              <!-- mini-program capsule -->
+              <rect x="118" y="28" width="46" height="18" rx="9" fill="none" stroke="var(--line-2)" stroke-width="2"/>
+              <circle cx="132" cy="37" r="2.5" fill="var(--faint)"/><circle cx="150" cy="37" r="4" fill="none" stroke="var(--faint)" stroke-width="2"/>
+              <rect x="16" y="31" width="64" height="10" rx="5" fill="var(--line-2)"/>
+              <!-- menu rows -->
+              <g class="wx-row" style="--d:.9s">
+                <rect x="14" y="58" width="40" height="40" rx="10" fill="var(--src-T)"/>
+                <rect x="64" y="64" width="68" height="8" rx="4" fill="var(--ink-2)"/>
+                <text x="64" y="92" font-family="var(--mono)" font-size="14" font-weight="700" fill="var(--green)">¥12.80</text>
+                <circle cx="150" cy="84" r="11" fill="#07c160"/><path d="M150 79v10M145 84h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+              <g class="wx-row" style="--d:1.05s">
+                <rect x="14" y="110" width="40" height="40" rx="10" fill="var(--src-M)"/>
+                <rect x="64" y="116" width="56" height="8" rx="4" fill="var(--ink-2)"/>
+                <text x="64" y="144" font-family="var(--mono)" font-size="14" font-weight="700" fill="var(--green)">¥6.50</text>
+                <circle cx="150" cy="136" r="11" fill="#07c160"/><path d="M150 131v10M145 136h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                <circle class="wx-tap" cx="150" cy="136" r="18" fill="#07c160"/>
+              </g>
+              <g class="wx-row" style="--d:1.2s">
+                <rect x="14" y="162" width="40" height="40" rx="10" fill="var(--src-L)"/>
+                <rect x="64" y="168" width="74" height="8" rx="4" fill="var(--ink-2)"/>
+                <text x="64" y="196" font-family="var(--mono)" font-size="14" font-weight="700" fill="var(--green)">¥9.90</text>
+                <circle cx="150" cy="188" r="11" fill="#07c160"/><path d="M150 183v10M145 188h10" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="txt">
+          <h3>WeChat Mini-Programs <small>微信小程序</small></h3>
+          <p>Online menus, prices and product details from the shops' ordering apps.</p>
+        </div>
+      </div>
+
+    </div>
+    <div class="merge">
+      <div class="ln"><i class="grow-x" style="--d:1.1s"></i></div>
+      <div class="pill pop" style="--d:1.5s">All three combined <span>→</span> <b class="count" data-to="1411">0</b> listings</div>
+      <div class="ln r"><i class="grow-x" style="--d:1.1s"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 05 INTRODUCING NUTRIQO -->
+<section class="slide s-tour" data-name="Introducing Nutriqo" data-steps="5" aria-roledescription="slide">
+  <div class="pad" style="padding-top:110px">
+    <div class="tour-grid">
+      <div>
+        <p class="label rv" style="--d:.05s">Introducing Nutriqo</p>
+        <h2 class="h2"><span class="line"><span class="split" style="--d:.1s">Making Mathematical</span></span><span class="line"><span class="split" style="--d:.16s">Optimization Accessible</span></span><span class="line"><span class="split serif accent" style="--d:.22s">to Students</span></span></h2>
+        <p class="tour-sub rv" style="--d:.3s">Students customize food recommendations through a bilingual website.</p>
+        <ol class="tour-list rv" style="--d:.4s">
+          <li class="tour-step"><span class="n">01</span><h4>Select Shops</h4><p><span>Tmall, Lawson and FamilyMart, including branches and categories.</span></p></li>
+          <li class="tour-step"><span class="n">02</span><h4>Set Budget</h4><p><span>Interactive RMB slider and manual numerical input.</span></p></li>
+          <li class="tour-step"><span class="n">03</span><h4>Choose Objective</h4><p><span>Most Items, High Protein, Most Filling, Healthier or Balanced.</span></p></li>
+          <li class="tour-step"><span class="n">04</span><h4>Add Restrictions</h4><p><span>Must Include, Exclude and category restrictions.</span></p></li>
+          <li class="tour-step"><span class="n">05</span><h4>Run Optimization</h4><p><span>Recommended products, total cost, nutrition and shop of origin.</span></p></li>
+        </ol>
+        <p class="tour-note fade" style="--d:.8s">The broader design also covers dine-in or takeaway, canteen fees and refill options.</p>
+      </div>
+      <div class="pop" style="--d:.35s">
+        <div class="browser bf">
+          <div class="browser-bar"><i></i><i></i><i></i><span>nutriqo · Basket Builder</span></div>
+          <div class="bf-view">
+            <div class="bf-page" id="bfPage">
+              <img src="assets/builder.jpg" alt="Nutriqo Basket Builder page" width="1440" height="5600" />
+              <div class="ring" id="bfRing"><b id="bfNum">01</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 06 LIVE DEMO (right after the builder tour) -->
+<section class="slide s-live" data-name="Live demo" data-transition="wipe" data-steps="2" aria-roledescription="slide">
+  <div class="live-frame">
+    <div class="live-bar">
+      <span class="d3"><i></i><i></i><i></i></span>
+      <span class="live-url">nutriqo · <b>Basket Builder</b></span>
+      <span class="live-preset"><em>Preset</em>Lawson · ¥25 · High Protein · Meat · must include Orleans Chicken Drumstick + UFO Sandwich (Beef Patty)</span>
+      <button type="button" class="live-btn ghost" data-live="reset" title="Reload the website with the preset">↺ Reset</button>
+      <button type="button" class="live-btn ghost" data-live="prev">← Back</button>
+      <button type="button" class="live-btn" data-live="next">Back to slides →</button>
+    </div>
+    <div class="live-body">
+      <iframe id="liveFrame" title="Nutriqo website, live" allow="fullscreen"></iframe>
+      <div class="live-cover" id="liveCover"><i></i><span>Opening Nutriqo with the preset…</span></div>
+    </div>
+  </div>
+  <!-- step 0: invite the audience to try it, then reveal the live website -->
+  <div class="qr-gate">
+    <div class="qr-inner">
+      <div class="qr-text">
+        <p class="label rv" style="--d:.1s">Live demo</p>
+        <h2 class="qr-h"><span class="line"><span class="split" style="--d:.15s">Want to Try It</span></span><span class="line"><span class="split serif accent" style="--d:.25s">Yourself?</span></span></h2>
+        <p class="qr-sub rv" style="--d:.45s">Scan the QR code with your phone camera to open <b>Nutriqo</b> and build your own basket.</p>
+        <div class="qr-steps rv" style="--d:.6s"><span><i>1</i>Open your camera</span><span><i>2</i>Scan the code</span><span><i>3</i>Build a basket</span></div>
+        <button type="button" class="qr-go pop" style="--d:.8s" data-qr="go">Yes, show the website <span>→</span></button>
+      </div>
+      <div class="qr-card pop" style="--d:.3s">
+        <img src="assets/qr.jpg" alt="QR code that opens the Nutriqo website" width="1600" height="1600" />
+        <span class="qr-scan"></span>
+        <i class="qr-c tl"></i><i class="qr-c tr"></i><i class="qr-c bl"></i><i class="qr-c br"></i>
+        <p>Scan me</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 06 LLM APPROACH -->
+<section class="slide s-llm" data-name="Proposed LLM approach" aria-roledescription="slide">
+  <div class="pad">
+    <p class="label rv" style="--d:.05s">Proposed LLM approach</p>
+    <h2 class="h2"><span class="line"><span class="split" style="--d:.1s">The LLM Assists. <span class="serif accent">COPT Optimizes.</span></span></span></h2>
+    <div class="zones" style="margin-top:30px">
+      <div class="zone z0 pop" style="--d:.3s"><span class="zt">User input</span>
+        <div class="nodes">
+          <div class="node" data-i="0"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><h4>User Preferences</h4><p>Budget, shops, priority and restrictions.</p><span class="ar">→</span></div>
+        </div>
+      </div>
+      <div class="zone z2 pop" style="--d:.42s"><span class="zt">Mathematical layer</span>
+        <div class="nodes">
+          <div class="node" data-i="3"><svg class="ic" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span class="who">Python</span><h4>Mathematical Model</h4><p>Model construction and integration.</p><span class="ar">→</span></div>
+          <div class="node" data-i="4"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="4" cy="20" r="2"/><circle cx="9" cy="20" r="2"/><path d="M11 5.5L7 10.5M13 5.5l4 5M5.4 13.8L4.6 18M6.6 13.8L8.4 18"/></svg><span class="who">COPT</span><h4>COPT Solver</h4><p>Mathematical optimization of the MILP.</p><span class="ar">→</span></div>
+          <div class="node" data-i="5"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 5-5"/></svg><span class="who">Verification</span><h4>Independent Check</h4><p>Recalculate prices, quantities and constraints.</p><span class="ar">→</span></div>
+        </div>
+      </div>
+      <div class="zone z3 pop" style="--d:.54s"><span class="zt">User interface</span>
+        <div class="nodes">
+          <div class="node" data-i="6"><svg class="ic" viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5z"/><path d="M8 9l3-6M16 9l-3-6M9 13v4M12 13v4M15 13v4"/></svg><span class="who">Nutriqo</span><h4>Food Recommendation</h4><p>Present the basket to the user.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="distinct rv" style="--d:.9s"><span class="tag">Key distinction</span><p>The LLM is an optimization <em>assistant</em>, not the optimization solver.</p></div>
+  </div>
+</section>
+
+<!-- ======================================================== 07 FORMULATION -->
+<section class="slide s-form" data-name="Mathematical formulation" aria-roledescription="slide">
+  <div class="pad">
+    <p class="label rv" style="--d:.05s">Mathematical formulation</p>
+    <h2 class="h2"><span class="line"><span class="split" style="--d:.1s">What Does the Optimizer <span class="serif accent">Maximize?</span></span></span></h2>
+    <div class="form-grid" style="margin-top:26px">
+      <div>
+        <div class="eq-row rv" style="--d:.3s"><span class="k">Set of products</span><div class="v"><tex>I=\{1,2,\ldots,N\}</tex><p>Eligible products from the selected stores.</p></div></div>
+        <div class="eq-row rv" style="--d:.4s"><span class="k">Decision variable</span><div class="v"><span class="eqbox"><tex>x_i\in\{0,1,2\}</tex></span><p>Quantity of product <tex>i</tex> purchased.</p></div></div>
+        <div class="objective pop" style="--d:.55s">
+          <div class="eq wipe" style="--d:.9s"><tex d>\max\ Z=\sum_{i\in I}s_i\,x_i</tex></div>
+          <dl>
+            <span class="k">Main objective function</span>
+            <dt><tex>Z</tex></dt><dd>Total basket score</dd>
+            <dt><tex>s_i</tex></dt><dd>Score assigned to product <tex>i</tex></dd>
+            <dt><tex>x_i</tex></dt><dd>Quantity purchased</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="card scoring rv" style="--d:.6s">
+        <h3>Priority-dependent scoring</h3>
+        <div class="sc"><h4>Most Items</h4><div><span class="eq"><tex>s_i=1</tex></span><small>Ordinary products; zero-calorie drinks score lower.</small></div></div>
+        <div class="sc hi"><h4>High Protein</h4><div><span class="eq"><tex>s_i=0.2+\dfrac{pro_i}{10}</tex></span></div></div>
+        <div class="sc"><h4>Most Filling</h4><div><span class="eq"><tex>s_i=0.2+\dfrac{e_i}{100}</tex></span></div></div>
+        <div class="sc"><h4>Healthier</h4><div><span class="eq" style="font-size:17px"><tex>s_i=\begin{cases}2 & \text{whole foods}\\ 1 & \text{neutral foods}\\ 0.25 & \text{treats}\end{cases}</tex></span></div></div>
+        <div class="sc"><h4>Balanced</h4><div><span class="eq"><tex>s_i=1+\delta_i</tex></span><small><tex>\delta_i</tex>: classification-based adjustment.</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 08 CONSTRAINTS -->
+<section class="slide s-cons" data-name="Mathematical constraints" aria-roledescription="slide">
+  <div class="pad">
+    <p class="label rv" style="--d:.05s">Mathematical constraints</p>
+    <h2 class="h2"><span class="line"><span class="split" style="--d:.1s">What Makes a Basket <span class="serif accent">Feasible?</span></span></span></h2>
+    <div class="cons" style="margin-top:26px">
+      <div class="card con budget pop" style="--d:.3s">
+        <span class="ck"><i>1</i>Budget</span>
+        <div class="eq"><tex>B-\max(0.50,\,0.02B)\;\le\;\sum_{i\in I}p_i x_i\;\le\;B</tex></div>
+        <p><tex>B</tex> = user's budget · <tex>p_i</tex> = price of product <tex>i</tex> · <tex>x_i</tex> = quantity purchased</p>
+        <div class="inst">
+          <span class="eqbox"><tex>B=25:\ 24.50\le C\le 25.00</tex></span>
+          <div class="nl">
+            <div class="axis"></div>
+            <div class="over" style="left:83.3%"></div>
+            <div class="win grow-x" style="left:69.4%;width:13.9%;--d:1s"></div>
+            <span class="pin" style="left:76.4%">feasible window</span>
+            <span class="tk" style="left:0%">¥22</span><span class="tk" style="left:27.8%">¥23</span><span class="tk" style="left:55.6%">¥24</span><span class="tk" style="left:69.4%">24.5</span><span class="tk" style="left:83.3%">25</span><span class="tk" style="left:94%;color:var(--red)">over</span>
+          </div>
+        </div>
+      </div>
+      <div class="card con pop" style="--d:.4s">
+        <span class="ck"><i>2</i>Product quantity</span>
+        <div class="eq"><tex>x_i\in\{0,1,2\}</tex></div>
+        <div class="qty">
+          <div><span class="stack"><i class="e"></i></span>0 units</div>
+          <div><span class="stack"><i></i></span>1 unit</div>
+          <div><span class="stack"><i></i><i></i></span>2 units</div>
+        </div>
+      </div>
+      <div class="card con pop" style="--d:.5s">
+        <span class="ck"><i>3</i>Required categories</span>
+        <div class="eq"><tex>\sum_{i\in I_c}x_i\ \ge\ 1\qquad\forall\,c</tex></div>
+        <p>For each required category <tex>c</tex>; <tex>I_c</tex> is the set of products in category <tex>c</tex>.</p>
+      </div>
+      <div class="card con pop" style="--d:.6s">
+        <span class="ck"><i>4</i>Must include / Exclude</span>
+        <div class="must">
+          <div class="in-g"><b>Must include</b><span class="eq"><tex>x_i\ge 1</tex></span></div>
+          <div class="ex"><b>Exclude</b><span class="eq"><tex>x_i=0</tex></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="more rv" style="--d:.8s">
+      <div><b>Shop restriction</b>Only products from selected shops are eligible.</div>
+      <div><b>One-store mode</b>All recommended products come from one selected store.</div>
+      <div><b>Alternative diversity</b>Alternatives must differ enough from earlier solutions.</div>
+    </div>
+    <div class="feasible rv" style="--d:1s">Feasible solution <em>=</em> every mandatory constraint is satisfied</div>
+  </div>
+</section>
+
+<!-- ======================================================== 09 ALGORITHM -->
+<section class="slide s-algo" data-name="Solution algorithm" data-transition="wipe" data-steps="5" aria-roledescription="slide">
+  <div class="panel">
+    <div class="pad">
+      <p class="label rv" style="--d:.3s">Solution algorithm</p>
+      <h2 class="h2"><span class="line"><span class="split" style="--d:.4s">How Does COPT Find the <span class="serif" style="color:var(--lime)">Optimal Basket?</span></span></span></h2>
+      <div class="algo-grid">
+        <div>
+          <div class="solver rv" style="--d:.55s">
+            <div><small>Mathematical model</small><b>MILP</b></div>
+            <div><small>Optimization solver</small><b>COPT</b></div>
+            <div><small>Framework</small><b>Branch-and-Cut</b></div>
+          </div>
+          <ol class="algo-steps rv" style="--d:.65s">
+            <li class="astep"><span class="n">1</span><h4>Presolve</h4><p><span>Simplifies variables, constraints and bounds.</span></p></li>
+            <li class="astep"><span class="n">2</span><h4>LP Relaxation</h4><p><span>Calculates bounds by temporarily allowing fractional values.</span></p></li>
+            <li class="astep"><span class="n">3</span><h4>Branching</h4><p><span>Divides the problem into smaller subproblems.</span></p></li>
+            <li class="astep"><span class="n">4</span><h4>Cutting Planes &amp; Pruning</h4><p><span>Eliminates infeasible or unpromising regions.</span></p></li>
+            <li class="astep"><span class="n">5</span><h4>Optimality Verification</h4><p><span>Compares the best feasible solution with mathematical bounds.</span></p></li>
+          </ol>
+        </div>
+        <div class="tree-card rv" style="--d:.6s">
+          <svg class="tree" id="tree" viewBox="0 0 620 470" aria-label="Simplified branch-and-cut tree"></svg>
+          <p class="tree-cap">Simplified illustration of Branch-and-Cut; not an actual COPT search log.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 10 EXPECTED OUTCOME -->
+<section class="slide s-pred" data-name="Expected outcome" data-steps="5" aria-roledescription="slide">
+  <div class="pad">
+    <p class="label rv" style="--d:.05s">Expected outcome · Lawson case study</p>
+    <h2 class="h2 sm"><span class="line"><span class="split" style="--d:.1s">Chicken &amp; Beef for ¥25. <span class="serif accent">What Will Nutriqo Build?</span></span></span></h2>
+    <div class="pred-grid">
+      <div class="pred-left">
+        <div class="card inputs rv" style="--d:.3s">
+          <p class="card-title">Inputs entered on the website</p>
+          <dl>
+            <div><dt>Shop</dt><dd><i class="sd" style="--c:var(--src-L)"></i>Lawson <small>only</small></dd></div>
+            <div><dt>Budget</dt><dd><span id="inB">B = ¥25.00</span></dd></div>
+            <div><dt>Objective</dt><dd>High Protein</dd></div>
+            <div><dt>Category</dt><dd>Meat <small>149 products</small></dd></div>
+            <div class="wide"><dt>Must include</dt><dd><span class="mpill">Orleans Drumstick</span><span class="mpill">UFO Sandwich (Beef)</span></dd></div>
+          </dl>
+        </div>
+        <div class="card catalog rv" style="--d:.45s">
+          <table class="pt"><colgroup><col /><col class="c" /><col class="c" /><col class="c" /><col class="c" /></colgroup>
+            <thead><tr><th>Catalogue data</th><th>p<sub>i</sub></th><th>pro<sub>i</sub></th><th>s<sub>i</sub></th><th class="xhead">x<sub>i</sub><span class="tagc" data-k="2" data-t="0">solver's choice</span></th></tr></thead>
+            <tbody>
+              <tr><td>UFO Sandwich (Beef)</td><td><span class="cv" id="pv0">7.19</span></td><td><span class="cv" id="pr0">10</span></td><td class="scol"><span class="cv res" id="sv0" data-k="1" data-t="1700" data-from="e1r0" data-v="1.2">1.2</span></td><td class="xcol"><span class="cv res" id="xv0" data-k="2" data-t="0" data-v="1">1</span></td></tr>
+              <tr><td>Orleans Drumstick</td><td><span class="cv" id="pv1">6.90</span></td><td><span class="cv" id="pr1">26</span></td><td class="scol"><span class="cv res" id="sv1" data-k="1" data-t="2000" data-from="e1r1" data-v="2.8">2.8</span></td><td class="xcol"><span class="cv res" id="xv1" data-k="2" data-t="150" data-v="2">2</span></td></tr>
+              <tr><td>Salt-Grilled Skewer</td><td><span class="cv" id="pv2">3.90</span></td><td><span class="cv" id="pr2">9</span></td><td class="scol"><span class="cv res" id="sv2" data-k="1" data-t="2300" data-from="e1r2" data-v="1.1">1.1</span></td><td class="xcol"><span class="cv res" id="xv2" data-k="2" data-t="300" data-v="1">1</span></td></tr>
+            </tbody>
+          </table>
+          <p class="cap">The solver added the skewer; 146 other products get <i>x</i> = 0.</p>
+        </div>
+      </div>
+      <div class="card mcard rv" style="--d:.6s">
+        <div class="mgrid mcols"><span>UFO Sandwich</span><span>Orleans Drumstick</span><span>Chicken Skewer</span><span>Result</span></div>
+        <div class="mblock mgrid" data-b="1">
+          <div class="mhead"><span class="n">1</span><b>Score each product</b><span class="mf">s<sub>i</sub> <span class="up">= 0.2 +</span> <span class="frac"><span>pro<sub>i</sub></span><span class="up">10</span></span></span></div>
+          <div class="ex">0.2 + <span class="frac"><span class="slot" data-k="1" data-t="0" data-from="pr0"><span class="sym">pro</span><span class="val">10</span></span><span>10</span></span></div>
+          <div class="ex">0.2 + <span class="frac"><span class="slot" data-k="1" data-t="300" data-from="pr1"><span class="sym">pro</span><span class="val">26</span></span><span>10</span></span></div>
+          <div class="ex">0.2 + <span class="frac"><span class="slot" data-k="1" data-t="600" data-from="pr2"><span class="sym">pro</span><span class="val">9</span></span><span>10</span></span></div>
+          <div class="rs">= <span class="res" id="e1r0" data-k="1" data-t="900" data-v="1.2">1.2</span></div>
+          <div class="rs">= <span class="res" id="e1r1" data-k="1" data-t="1200" data-v="2.8">2.8</span></div>
+          <div class="rs">= <span class="res" id="e1r2" data-k="1" data-t="1500" data-v="1.1">1.1</span></div>
+        </div>
+        <div class="mblock mgrid" data-b="2">
+          <div class="mhead"><span class="n">2</span><b>Check the constraints</b><span class="mf">24.50 <span class="up">≤</span> <span class="big">Σ</span> p<sub>i</sub> x<sub>i</sub> <span class="up">≤ 25.00</span></span></div>
+          <div class="ex"><span class="slot" data-k="2" data-t="600" data-from="pv0"><span class="sym">p</span><span class="val">7.19</span></span>×<span class="slot" data-k="2" data-t="700" data-from="xv0"><span class="sym">x</span><span class="val">1</span></span></div>
+          <div class="ex"><span class="slot" data-k="2" data-t="850" data-from="pv1"><span class="sym">p</span><span class="val">6.90</span></span>×<span class="slot" data-k="2" data-t="950" data-from="xv1"><span class="sym">x</span><span class="val">2</span></span></div>
+          <div class="ex"><span class="slot" data-k="2" data-t="1100" data-from="pv2"><span class="sym">p</span><span class="val">3.90</span></span>×<span class="slot" data-k="2" data-t="1200" data-from="xv2"><span class="sym">x</span><span class="val">1</span></span></div>
+          <div class="agg"><span class="res" id="e2tot" data-k="2" data-t="2500" data-v="24.89" data-pre="Σ = ¥">Σ = ¥24.89</span><div class="gauge" data-k="2" data-t="2600"><span class="band"></span><i></i></div><span class="ck" data-k="2" data-t="2900"><b>✓</b> spend in ¥24.50–25.00</span><span class="ck" data-k="2" data-t="3050"><b>✓</b> must-include, ≤ 2 each</span></div>
+          <div class="rs"><span class="res" id="e2r0" data-k="2" data-t="1900" data-v="7.19">7.19</span></div>
+          <div class="rs plus res-wrap" data-k="2" data-t="2050"><span class="res" id="e2r1" data-k="2" data-t="2050" data-v="13.80">13.80</span></div>
+          <div class="rs plus res-wrap" data-k="2" data-t="2200"><span class="res" id="e2r2" data-k="2" data-t="2200" data-v="3.90">3.90</span></div>
+        </div>
+        <div class="mblock mgrid" data-b="3">
+          <div class="mhead"><span class="n">3</span><b>Evaluate the objective</b><span class="mf"><span class="up">max</span> Z <span class="up">=</span> <span class="big">Σ</span> <span class="up">(</span>s<sub>i</sub> <span class="up">+ 0.5</span> <span class="frac"><span>p<sub>i</sub></span><span>B</span></span><span class="up">)</span> x<sub>i</sub></span></div>
+          <div class="ex">(<span class="slot" data-k="3" data-t="0" data-from="sv0"><span class="sym">s</span><span class="val">1.2</span></span> + 0.5<span class="frac"><span class="slot" data-k="3" data-t="100" data-from="pv0"><span class="sym">p</span><span class="val">7.19</span></span><span class="slot" data-k="3" data-t="200" data-from="inB"><span class="sym">B</span><span class="val">25</span></span></span>)·<span class="slot" data-k="3" data-t="300" data-from="xv0"><span class="sym">x</span><span class="val">1</span></span></div>
+          <div class="ex">(<span class="slot" data-k="3" data-t="350" data-from="sv1"><span class="sym">s</span><span class="val">2.8</span></span> + 0.5<span class="frac"><span class="slot" data-k="3" data-t="450" data-from="pv1"><span class="sym">p</span><span class="val">6.90</span></span><span class="slot" data-k="3" data-t="550" data-from="inB"><span class="sym">B</span><span class="val">25</span></span></span>)·<span class="slot" data-k="3" data-t="650" data-from="xv1"><span class="sym">x</span><span class="val">2</span></span></div>
+          <div class="ex">(<span class="slot" data-k="3" data-t="700" data-from="sv2"><span class="sym">s</span><span class="val">1.1</span></span> + 0.5<span class="frac"><span class="slot" data-k="3" data-t="800" data-from="pv2"><span class="sym">p</span><span class="val">3.90</span></span><span class="slot" data-k="3" data-t="900" data-from="inB"><span class="sym">B</span><span class="val">25</span></span></span>)·<span class="slot" data-k="3" data-t="1000" data-from="xv2"><span class="sym">x</span><span class="val">1</span></span></div>
+          <div class="agg z"><small>objective</small><span class="res" id="e3z" data-k="3" data-t="2500" data-v="8.398" data-pre="Z = ">Z = 8.398</span></div>
+          <div class="rs"><span class="res" id="e3r0" data-k="3" data-t="1700" data-v="1.344">1.344</span></div>
+          <div class="rs plus res-wrap" data-k="3" data-t="1900"><span class="res" id="e3r1" data-k="3" data-t="1900" data-v="5.876">5.876</span></div>
+          <div class="rs plus res-wrap" data-k="3" data-t="2100"><span class="res" id="e3r2" data-k="3" data-t="2100" data-v="1.178">1.178</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="pred-out" data-k="4" data-t="0">
+      <span class="ph"><i>4</i>Predicted basket</span>
+      <span class="k">Predicted<br>basket</span>
+      <span class="items"><span class="nw">UFO Sandwich (Beef) <em>×1</em></span> · <span class="nw">Orleans Drumstick <em>×2</em></span> · <span class="nw">Salt&#8209;Grilled Skewer <em>×1</em></span></span>
+      <span class="m"><b>¥24.89</b><small>of ¥25</small></span>
+      <span class="m"><b>4</b><small>items</small></span>
+      <span class="m"><b>71 g</b><small>protein</small></span>
+      <span class="next">✓ Same as the live demo</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 12 RESULTS: SAME CASE, THREE METHODS -->
+<section class="slide s-cmp" data-name="Results: three methods" aria-roledescription="slide">
+  <div class="pad">
+    <p class="label rv" style="--d:.05s">Success metrics · same case, three methods</p>
+    <h2 class="h2"><span class="line"><span class="split" style="--d:.1s">Is LLM + COPT <span class="serif accent">Really Better?</span></span></span></h2>
+    <p class="case rv" style="--d:.22s"><b>Same case for all three:</b> Lawson meat · spend ¥24.50–25.00 · must include UFO Sandwich + Orleans Drumstick · ≤ 2 each · score = 0.2 + protein ÷ 10 per unit</p>
+    <div class="cmp">
+      <article class="card cA pop" style="--d:.3s">
+        <header class="hd"><span class="l">A</span><h4>LLM only<small>Same prompt and CSV in 3 fresh chats, no code</small></h4><span class="vd mid">Valid · not optimal</span></header>
+        <div class="body">
+          <div class="fan">
+            <button class="shot" data-r="2" data-k="2" data-zoom="assets/llm-run3.png" data-cap="LLM only · Run 3 · unedited screenshot" aria-label="Enlarge run 3 screenshot"><span class="im"><img src="assets/llm-run3.png" alt="LLM-only answer, run 3" width="836" height="435" /><i class="hl" style="top:59.1%;height:14.9%"></i></span><span class="zm">Click to enlarge</span></button>
+            <button class="shot" data-r="1" data-k="1" data-zoom="assets/llm-run2.png" data-cap="LLM only · Run 2 · unedited screenshot" aria-label="Enlarge run 2 screenshot"><span class="im"><img src="assets/llm-run2.png" alt="LLM-only answer, run 2" width="820" height="436" /><i class="hl" style="top:59.6%;height:14.7%"></i></span><span class="zm">Click to enlarge</span></button>
+            <button class="shot" data-r="0" data-k="0" data-zoom="assets/llm-run1.png" data-cap="LLM only · Run 1 · unedited screenshot" aria-label="Enlarge run 1 screenshot"><span class="im"><img src="assets/llm-run1.png" alt="LLM-only answer, run 1" width="820" height="459" /><i class="hl" style="top:54.9%;height:13.5%"></i></span><span class="zm">Click to enlarge</span></button>
+          </div>
+          <div class="rrows">
+            <div class="rrow on" data-k="0"><div class="rtop"><span class="rn">Run 1</span><span>¥24.89 <i>✓</i> · 60 g</span></div><div class="rpts"><b>6.80</b><span>pts</span><em>86 %</em></div><span class="rbar"><i style="--w:86.1%;--d:0.90s"></i></span><p>3rd item: <b>Karaage Skewer</b>, 15 g</p></div>
+            <div class="rrow" data-k="1"><div class="rtop"><span class="rn">Run 2</span><span>¥24.99 <i>✓</i> · 58 g</span></div><div class="rpts"><b>6.60</b><span>pts</span><em>84 %</em></div><span class="rbar"><i style="--w:83.5%;--d:1.05s"></i></span><p>3rd item: <b>Spicy Beef Noodles</b>, 13 g</p></div>
+            <div class="rrow" data-k="2"><div class="rtop"><span class="rn">Run 3</span><span>¥24.79 <i>✓</i> · 57.4 g</span></div><div class="rpts"><b>6.54</b><span>pts</span><em>83 %</em></div><span class="rbar"><i style="--w:82.8%;--d:1.20s"></i></span><p>3rd item: <b>Laiyitong Noodles</b>, 12.4 g</p></div>
+          </div>
+        </div>
+        <p class="verdict">All three are valid, but every run gives a <b>different basket</b>, and none adds the <b>second 26 g drumstick</b> that fits the budget. Result: 11–14 g less protein than LLM + COPT.</p>
+      </article>
+      <div class="side">
+        <article class="card cB pop" style="--d:.42s">
+          <header class="hd"><span class="l">B</span><h4>Greedy heuristic<small>Best points per ¥ first</small></h4><span class="vd bad">Breaks a rule</span></header>
+          <pre class="gout"><span class="k">must</span>  Orleans Drumstick         ¥6.90
+<span class="k">must</span>  UFO Sandwich (Beef)       ¥7.19
+<span class="k">add</span>   Five-Spice Drumstick      ¥6.90
+<span class="k">add</span>   Little Monster Snack ×2   ¥3.00
+<span class="s">stop  ¥1.01 left, nothing fits</span>
+<span class="t">total ¥23.99 · 69.4 g · 7.94 pts</span>
+<span class="f">FAIL  spend below the ¥24.50 minimum</span></pre>
+        </article>
+        <article class="card cC pop" style="--d:.54s">
+          <header class="hd"><span class="l">C</span><h4>LLM + COPT<small>Our method · MILP solved exactly</small></h4><span class="vd ok">Proven optimal</span></header>
+          <ul><li>UFO Sandwich (Beef)<em>×1</em></li><li>Orleans Drumstick<em>×2*</em></li><li>Salt-Grilled Skewer<em>×1</em></li></ul>
+          <div class="tot"><b>¥24.89<i>✓</i></b><b>71<small>g</small></b><b>7.90<small>pts</small></b><span class="g">gap 0 %<br>same basket 5 / 5 runs</span></div>
+          <p class="fine">* or Orleans + Five-Spice drumstick: same price, protein and score</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 13 METRICS SCOREBOARD -->
+<section class="slide s-met" data-name="Success metrics" aria-roledescription="slide">
+  <div class="pad">
+    <p class="label rv" style="--d:.05s">Success metrics · scoreboard</p>
+    <h2 class="h2"><span class="line"><span class="split" style="--d:.1s">Only LLM + COPT <span class="serif accent">Passes Every Test</span></span></span></h2>
+    <div class="met-grid" style="margin-top:28px">
+      <div class="mth">
+        <article class="card pop" style="--d:.3s"><span class="l">A</span><h4>LLM-Only</h4><p>An LLM picks the basket directly from the product list.</p><em class="o mid">Valid, but 83–86 % of the best score and a new basket every run.</em></article>
+        <article class="card pop" style="--d:.4s"><span class="l">B</span><h4>Greedy Heuristic</h4><p>Adds the best points-per-yuan product until nothing fits.</p><em class="o bad">Instant, but stops at ¥23.99, under the ¥24.50 minimum.</em></article>
+        <article class="card c pop" style="--d:.5s"><span class="l">C</span><h4>LLM + COPT</h4><p>An LLM helps build the model; COPT solves it exactly.</p><em class="o ok">The best possible basket, proven optimal, same every run.</em></article>
+      </div>
+      <div class="card matrix rv" style="--d:.45s">
+        <table>
+          <colgroup><col class="m" /><col /><col /><col /></colgroup>
+          <thead><tr><th>Performance metric</th><th>A · LLM-Only</th><th>B · Greedy</th><th class="c">C · LLM + COPT</th></tr></thead>
+          <tbody>
+            <tr><td><b>Constraint satisfaction</b><span>Spend window, must-include, ≤ 2 each</span></td><td><span class="v ok" style="--d:0.9s">✓ 3 / 3</span><small>runs valid</small></td><td><span class="v bad" style="--d:1.0s">✗ 0 / 1</span><small>¥23.99 &lt; ¥24.50 minimum</small></td><td class="c"><span class="v ok" style="--d:1.1s">✓ 5 / 5</span><small>solver runs valid</small></td></tr>
+            <tr><td><b>Objective quality</b><span>Score ÷ proven best (7.90 pts)</span></td><td><span class="v mid" style="--d:1.05s">83–86 %</span><small>6.54–6.80 pts</small></td><td><span class="v bad" style="--d:1.15s">Invalid</span><small>7.94 pts by under-spending</small></td><td class="c"><span class="v ok" style="--d:1.25s">100 %</span><small>7.90 pts · gap 0 %</small></td></tr>
+            <tr><td><b>Protein</b><span>Protein in the basket for about ¥25</span></td><td><span class="v mid" style="--d:1.2s">57.4–60 g</span><small>11–14 g less</small></td><td><span class="v mid" style="--d:1.3s">69.4 g</span><small>1.6 g less</small></td><td class="c"><span class="v ok" style="--d:1.4s">71 g</span><small>the most</small></td></tr>
+            <tr><td><b>Reproducibility</b><span>Same inputs give the same basket</span></td><td><span class="v bad" style="--d:1.35s">✗ 3 baskets</span><small>from 3 runs</small></td><td><span class="v ok" style="--d:1.45s">✓ Same</span><small>fixed rule</small></td><td class="c"><span class="v ok" style="--d:1.55s">✓ Same</span><small>5 / 5 runs</small></td></tr>
+            <tr><td><b>Optimality proof</b><span>Shows nothing better exists</span></td><td><span class="v bad" style="--d:1.5s">✗ None</span><small>answer only</small></td><td><span class="v bad" style="--d:1.6s">✗ None</span><small>0.12 ms, no check</small></td><td class="c"><span class="v ok" style="--d:1.7s">✓ Proven</span><small>bound = Z in 0.1 s</small></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== 12 CHALLENGES -->
+<section class="slide s-chal" data-name="Potential challenges" aria-roledescription="slide">
+  <div class="pad" style="padding-top:118px">
+    <p class="label rv" style="--d:.05s">Potential challenges</p>
+    <h2 class="h2 sm"><span class="line"><span class="split" style="--d:.1s">Can an Optimal Basket Still Be</span></span><span class="line"><span class="split serif accent" style="--d:.18s">a Poor Recommendation?</span></span></h2>
+    <div class="chal" style="margin-top:26px">
+      <article class="card ch pop" style="--d:.3s"><span class="n">01</span><h3>Data Reliability</h3><div class="prob"><span class="k">Problem</span>Some nutritional values are estimated.</div><span class="arrow">↓</span><div class="resp"><span class="k">Response</span>Track confidence and test sensitivity to data uncertainty.</div></article>
+      <article class="card ch pop" style="--d:.38s"><span class="n">02</span><h3>Objective Design</h3><div class="prob"><span class="k">Problem</span>Maximizing quantity, calories or a simple health score does not guarantee a balanced meal.</div><span class="arrow">↓</span><div class="resp"><span class="k">Response</span>Improve scoring rules; explore more nutritional constraints.</div></article>
+      <article class="card ch pop" style="--d:.46s"><span class="n">03</span><h3>Scalability</h3><div class="prob"><span class="k">Problem</span>More products and constraints can increase computational complexity.</div><span class="arrow">↓</span><div class="resp"><span class="k">Response</span>Benchmark solver performance as problem size grows.</div></article>
+    </div>
+    <div class="neq rv" style="--d:1s">Mathematically optimal <span class="sym">≠</span> <em>automatically practical or healthy</em></div>
+  </div>
+</section>
+
+<!-- ======================================================== 13 CONCLUSION -->
+<section class="slide s-end" data-name="Conclusion &amp; roadmap" data-transition="circle" aria-roledescription="slide">
+  <div class="pad" style="padding-top:118px">
+    <p class="label rv" style="--d:.5s">Conclusion and roadmap</p>
+    <h2 class="h2 sm"><span class="line"><span class="split" style="--d:.55s">From a Working Prototype to a</span></span><span class="line"><span class="split serif accent" style="--d:.62s">Reliable Optimization System</span></span></h2>
+    <div class="road" style="margin-top:30px">
+      <div class="rail"><i class="grow-x" style="--d:.9s"></i></div>
+      <div class="stop rv" style="--d:.8s"><span class="dotc" style="--d:.9s">✓</span><span class="st">Established</span><h4>Problem</h4><p>A real purchasing problem with many products and competing priorities.</p></div>
+      <div class="stop rv" style="--d:.88s"><span class="dotc" style="--d:1.05s">✓</span><span class="st">Established</span><h4>Data</h4><p>Listings from Tmall Campus, Lawson and FamilyMart.</p></div>
+      <div class="stop rv" style="--d:.96s"><span class="dotc" style="--d:1.2s">✓</span><span class="st">Established</span><h4>Model</h4><p>Integer quantities, linear objectives and purchasing constraints, solved with COPT.</p></div>
+      <div class="stop rv" style="--d:1.04s"><span class="dotc" style="--d:1.35s">✓</span><span class="st">Demonstrated</span><h4>Results</h4><p>A different objective gives a different basket under the same budget.</p></div>
+      <div class="stop rv" style="--d:1.12s"><span class="dotc" style="--d:1.5s">✓</span><span class="st">Tested</span><h4>Evaluation</h4><p>On the same case, LLM + COPT beat LLM-only (11–14 g more protein) and greedy (breaks the ¥24.50 minimum).</p></div>
+    </div>
+    <div class="concl">
+      <div class="card final rv" style="--d:1.3s">
+        <div class="lead">
+          <p class="stmt"><b>Nutriqo</b> transforms everyday campus food decisions into transparent mathematical optimization problems.</p>
+          <p class="rq">Can LLM-assisted mathematical programming produce <em>more reliable food recommendations</em> than direct LLM reasoning or conventional heuristics?</p>
+        </div>
+        <div class="ans"><span class="k">Our answer · tested case</span><b>Yes.</b><p>LLM + COPT gave the only basket that was valid, optimal and the same on every run.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== THANK YOU -->
+<section class="slide s-ty" data-name="Thank you" data-transition="circle" aria-roledescription="slide">
+  <div class="glow"></div>
+  <div class="pad">
+    <div class="ty-grid">
+      <div>
+        <p class="label rv" style="--d:.1s">End of presentation</p>
+        <h1 class="ty-h1">
+          <span class="line"><span class="split" style="--d:.2s">Thank You</span></span>
+          <span class="line"><span class="split serif accent" style="--d:.32s">for Listening.</span></span>
+        </h1>
+        <div class="ty-q pop" style="--d:.75s"><span class="bub"><i></i><i></i><i></i></span>Questions? <span>We'd love to hear them.</span></div>
+        <div class="members rv" style="--d:.95s"><span>Michalentz_</span><span class="anon" aria-label="Name hidden">Team Member</span><span class="anon" aria-label="Name hidden">Team Member</span><span class="anon" aria-label="Name hidden">Team Member</span></div>
+        <div class="ty-foot rv" style="--d:1.1s"><span class="brand-mark"><svg viewBox="0 0 64 64"><circle cx="30" cy="34" r="15" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="46" cy="17" r="6" fill="currentColor"/></svg></span>AIE1901 — AI Exploration: LLM for Optimization</div>
+      </div>
+
+      <div class="ty-art">
+        <div class="float">
+          <svg viewBox="0 0 600 640" aria-hidden="true">
+            <!-- backdrop -->
+            <circle cx="300" cy="350" r="250" fill="var(--lime-soft)" class="fade" style="--d:.2s"/>
+            <circle class="ty-ring" cx="300" cy="350" r="282" fill="none" stroke="var(--lime-2)" stroke-width="2" stroke-dasharray="3 14" stroke-linecap="round"/>
+            <!-- items drop into the bag: the optimal Lawson ¥25 basket -->
+            <g class="ty-drop" style="--d:.9s"><g transform="translate(378 210) rotate(-28)">
+              <rect x="-6" y="30" width="16" height="96" rx="7" fill="#f3ead8"/>
+              <circle cx="-4" cy="128" r="12" fill="#f3ead8"/><circle cx="12" cy="128" r="12" fill="#f3ead8"/>
+              <ellipse cx="2" cy="0" rx="46" ry="62" fill="#c8743a"/>
+              <ellipse cx="-12" cy="-18" rx="14" ry="22" fill="#e0955a" opacity=".7"/>
+            </g></g>
+            <g class="ty-drop" style="--d:1.05s"><g transform="translate(316 200) rotate(16)">
+              <rect x="-6" y="30" width="16" height="96" rx="7" fill="#f3ead8"/>
+              <circle cx="-4" cy="128" r="12" fill="#f3ead8"/><circle cx="12" cy="128" r="12" fill="#f3ead8"/>
+              <ellipse cx="2" cy="0" rx="46" ry="62" fill="#b8652f"/>
+              <ellipse cx="-12" cy="-18" rx="14" ry="22" fill="#d9884c" opacity=".7"/>
+            </g></g>
+            <g class="ty-drop" style="--d:1.2s"><g transform="translate(262 38) rotate(-10)">
+              <line x1="0" y1="0" x2="0" y2="230" stroke="#c9a46a" stroke-width="7" stroke-linecap="round"/>
+              <rect x="-24" y="20" width="48" height="40" rx="12" fill="#b9562b"/>
+              <rect x="-24" y="68" width="48" height="40" rx="12" fill="#cf6d36"/>
+              <rect x="-24" y="116" width="48" height="40" rx="12" fill="#b9562b"/>
+            </g></g>
+            <g class="ty-drop" style="--d:1.35s"><g transform="translate(222 266)">
+              <circle r="70" fill="#e3a957"/>
+              <circle r="70" fill="none" stroke="#c98b3a" stroke-width="10" stroke-dasharray="4 7"/>
+              <circle r="50" fill="#efc071"/>
+              <path d="M-34 -6q34 -18 68 0" stroke="#8c4a26" stroke-width="9" fill="none" stroke-linecap="round"/>
+              <path d="M-30 12q30 -12 60 0" stroke="#f4d35e" stroke-width="7" fill="none" stroke-linecap="round"/>
+            </g></g>
+            <!-- bag -->
+            <g class="ty-bag">
+              <path d="M150 300h300l-24 262q-126 14 -252 0z" fill="#dcb98a"/>
+              <path d="M150 300h300l-3 30h-294z" fill="#c9a26d"/>
+              <g transform="translate(244 400)">
+                <rect width="112" height="112" rx="30" fill="var(--deep)"/>
+                <circle cx="52" cy="60" r="25" fill="none" stroke="var(--lime)" stroke-width="11"/>
+                <circle cx="78" cy="32" r="10" fill="var(--lime)"/>
+              </g>
+            </g>
+            <!-- receipt -->
+            <g class="ty-rcpt"><g transform="translate(410 330) rotate(7)">
+              <path d="M0 0h168v196l-14 -9l-14 9l-14 -9l-14 9l-14 -9l-14 9l-14 -9l-14 9l-14 -9l-14 9l-14 -9l-14 9z" fill="#fff" stroke="var(--line-2)" stroke-width="2"/>
+              <text x="84" y="30" text-anchor="middle" font-family="var(--mono)" font-size="13" font-weight="700" fill="var(--ink)" letter-spacing="2">NUTRIQO</text>
+              <line x1="16" y1="44" x2="152" y2="44" stroke="var(--line-2)" stroke-width="2" stroke-dasharray="4 4"/>
+              <text x="16" y="70" font-family="var(--mono)" font-size="13" fill="var(--muted)">4 items</text>
+              <text x="16" y="94" font-family="var(--mono)" font-size="13" fill="var(--muted)">71 g protein</text>
+              <text x="16" y="126" font-family="var(--mono)" font-size="15" font-weight="700" fill="var(--ink)">TOTAL</text>
+              <text x="152" y="126" text-anchor="end" font-family="var(--mono)" font-size="15" font-weight="700" fill="var(--ink)">¥24.89</text>
+              <rect x="16" y="142" width="136" height="28" rx="14" fill="var(--lime)"/>
+              <text x="84" y="161" text-anchor="middle" font-family="var(--mono)" font-size="13" font-weight="700" fill="var(--deep)">OPTIMAL ✓</text>
+            </g></g>
+            <!-- sparkles -->
+            <path class="ty-spark" style="--d:2.4s" d="M96 170l7 19 19 7-19 7-7 19-7-19-19-7 19-7z" fill="var(--lime-2)"/>
+            <path class="ty-spark" style="--d:3.1s" d="M520 150l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="var(--green)"/>
+            <path class="ty-spark" style="--d:2.8s" d="M90 470l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="var(--amber)"/>
+            <path class="ty-spark" style="--d:3.5s" d="M548 560l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="var(--lime-2)"/>
+          </svg>
+          <div class="confetti"><i class="r" style="--c:var(--lime);--x:-185px;--y:-39px;--r:-197deg;--d:2.06s"></i><i style="--c:var(--lime-2);--x:-235px;--y:-64px;--r:-179deg;--d:1.87s"></i><i style="--c:var(--src-T);--x:-178px;--y:-85px;--r:190deg;--d:2.06s"></i><i class="r" style="--c:var(--src-L);--x:-171px;--y:-91px;--r:-363deg;--d:1.86s"></i><i style="--c:var(--src-M);--x:-189px;--y:-137px;--r:-308deg;--d:1.95s"></i><i style="--c:var(--amber);--x:-157px;--y:-168px;--r:-212deg;--d:2.00s"></i><i class="r" style="--c:#07c160;--x:-116px;--y:-167px;--r:-190deg;--d:2.00s"></i><i style="--c:var(--green);--x:-109px;--y:-192px;--r:398deg;--d:2.00s"></i><i style="--c:var(--lime);--x:-75px;--y:-176px;--r:-284deg;--d:1.87s"></i><i class="r" style="--c:var(--lime-2);--x:-66px;--y:-202px;--r:389deg;--d:1.92s"></i><i style="--c:var(--src-T);--x:-1px;--y:-167px;--r:244deg;--d:2.04s"></i><i style="--c:var(--src-L);--x:-19px;--y:-209px;--r:-199deg;--d:2.04s"></i><i class="r" style="--c:var(--src-M);--x:38px;--y:-253px;--r:334deg;--d:2.02s"></i><i style="--c:var(--amber);--x:63px;--y:-213px;--r:195deg;--d:2.06s"></i><i style="--c:#07c160;--x:103px;--y:-187px;--r:-191deg;--d:2.03s"></i><i class="r" style="--c:var(--green);--x:102px;--y:-201px;--r:305deg;--d:2.03s"></i><i style="--c:var(--lime);--x:136px;--y:-150px;--r:341deg;--d:1.89s"></i><i style="--c:var(--lime-2);--x:103px;--y:-130px;--r:226deg;--d:2.03s"></i><i class="r" style="--c:var(--src-T);--x:208px;--y:-181px;--r:201deg;--d:1.89s"></i><i style="--c:var(--src-L);--x:164px;--y:-112px;--r:-380deg;--d:2.07s"></i><i style="--c:var(--src-M);--x:190px;--y:-107px;--r:354deg;--d:2.09s"></i><i class="r" style="--c:var(--amber);--x:172px;--y:-79px;--r:-279deg;--d:1.85s"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== BACKUP A -->
+<section class="slide s-backup" data-name="Backup A · Full model" data-transition="wipe" data-backup="A" aria-roledescription="slide">
+  <div class="pad">
+    <p class="label rv" style="--d:.3s">Backup A · Complete mathematical model</p>
+    <h2 class="h2"><span class="line"><span class="split" style="--d:.35s">Nutriqo <span class="serif accent">MILP Formulation</span></span></span></h2>
+    <div class="model" style="margin-top:28px">
+      <div class="card mrow obj pop" style="--d:.5s"><span class="k">Objective function</span><div class="eq"><tex d>\max\ Z=\sum_{i\in I}s_i\,x_i</tex></div></div>
+      <div class="card mrow pop" style="--d:.55s"><span class="k">Decision variables</span><div class="eq"><tex>x_i\in\{0,1,2\},\quad i\in I</tex></div></div>
+      <div class="card mrow pop" style="--d:.6s"><span class="k">Budget</span><div class="eq"><tex>B-\max(0.50,\,0.02B)\le\sum_{i\in I}p_ix_i\le B</tex></div></div>
+      <div class="card mrow pop" style="--d:.65s"><span class="k">Category coverage</span><div class="eq"><tex>\sum_{i\in I_c}x_i\ge 1</tex></div><p>For every required category <tex>c</tex>.</p></div>
+      <div class="card mrow pop" style="--d:.7s"><span class="k">Product restrictions</span><div class="eq"><tex>x_i\ge 1\ \ (\text{must include}),\qquad x_i=0\ \ (\text{exclude})</tex></div></div>
+      <div class="card mrow pop" style="--d:.75s"><span class="k">Optional extensions</span><p style="font-size:18px;color:var(--ink-2)">Shop-selection restrictions, category limits and alternative-basket diversity constraints.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== BACKUP B -->
+<section class="slide s-backup" data-name="Backup B · Verification" data-backup="B" aria-roledescription="slide">
+  <div class="pad">
+    <p class="label rv" style="--d:.05s">Backup B · Solver verification</p>
+    <h2 class="h2"><span class="line"><span class="split" style="--d:.1s">How Do We Verify <span class="serif accent">COPT Results?</span></span></span></h2>
+    <div class="ver-grid" style="margin-top:28px">
+      <div class="term pop" style="--d:.3s">
+        <div class="term-bar"><i></i><i></i><i></i><span>COPT 8.0.7 · Lawson ¥25 case (High Protein)</span></div>
+        <div class="term-body">
+          <div><span>Model type</span><span class="set">MILP · 149 integer variables</span></div>
+          <div><span>Termination status</span><span class="set">integer optimal</span></div>
+          <div><span>Objective value</span><span class="set">Z = 8.3978</span></div>
+          <div><span>Best bound</span><span class="set">8.3978</span></div>
+          <div><span>Optimality gap</span><span class="set">0.0000%</span></div>
+          <div><span>Runtime</span><span class="set">0.10 s · 1 node</span></div>
+          <div><span>Basket</span><span class="set">UFO · Orleans · Five-Spice · Skewer (×1 each)</span></div>
+          <div><span>Tied optimum</span><span class="set">Orleans ×2 (website): same ¥, g and Z</span></div>
+        </div>
+        <pre class="clog">Presolved problem: 2 rows, 39 columns (from 149)
+ Nodes      BestBound   BestSolution      Gap   Time
+     0  -6.681840e+01  -6.295800e+00   90.58%  0.02s
+     0  -8.746835e+00  -7.897800e+00   9.707%  0.03s
+     0  -8.746835e+00  -8.397800e+00   3.990%  0.09s
+     1  -8.397800e+00  -8.397800e+00   0.000%  0.10s
+<b>Solution status : integer optimal (relative gap limit 0)</b>
+<i>Excerpt of the real log. COPT minimises −Z, so values are negative.</i></pre>
+      </div>
+      <div class="verify">
+        <p class="card-title rv" style="--d:.4s">Independent recalculation</p>
+        <div class="eqs">
+          <div class="card pop" style="--d:.45s"><small>Total cost</small><span class="eq"><tex>C=\sum_{i\in I}p_ix_i</tex></span><b class="val">¥24.89</b></div>
+          <div class="card pop" style="--d:.5s"><small>Total protein</small><span class="eq"><tex>P=\sum_{i\in I}pro_ix_i</tex></span><b class="val">71 g</b></div>
+          <div class="card pop" style="--d:.55s"><small>Total energy</small><span class="eq"><tex>E=\sum_{i\in I}e_ix_i</tex></span><b class="val">885 kcal</b></div>
+        </div>
+        <p class="card-title rv" style="--d:.6s;margin-top:8px">Mandatory constraints</p>
+        <div class="card checks rv" style="--d:.65s">
+          <div>Budget window<span class="eq"><tex>24.50\le 24.89\le 25.00</tex></span><span class="pass">✓ Pass</span></div>
+          <div>Quantity bounds<span class="eq"><tex>x=(1,1,1,1)\in\{0,1,2\}</tex></span><span class="pass">✓ Pass</span></div>
+          <div>Required category (Meat)<span class="eq"><tex>\textstyle\sum_{I_c}x_i=4\ge1</tex></span><span class="pass">✓ Pass</span></div>
+          <div>Must include<span class="eq"><tex>x_{\text{UFO}}=1,\ x_{\text{Orl}}=1</tex></span><span class="pass">✓ Pass</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== chrome -->
+<div class="chrome">
+  <div class="progress"><i id="progress"></i></div>
+  <div class="brand" aria-hidden="true">
+    <span class="brand-mark"><svg viewBox="0 0 64 64"><circle cx="30" cy="34" r="15" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="46" cy="17" r="6" fill="currentColor"/></svg></span>
+    <span>nutriqo<span class="dot">.</span></span><span class="brand-course">AIE1901</span>
+  </div>
+  <div class="section-name" id="secName" aria-live="polite"><span>Title</span></div>
+  <div class="counter" aria-hidden="true"><span class="now" id="nowNum"><span>01</span></span><span class="tot" id="totNum">/ 13</span></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</div>
+</main>
+<div class="lightbox" id="lightbox" aria-hidden="true"><img alt="" /><p></p></div>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const stage = $("#stage");
+  const slides = $$(".slide");
+  const N = slides.length;
+  const MAIN = slides.filter(s => !s.dataset.backup).length;
+  let cur = -1, step = 0, anims = [];
+
+  /* fit the 1600×900 stage to the window */
+  const fit = () => stage.style.setProperty("--s", Math.min(innerWidth / 1600, innerHeight / 900));
+  addEventListener("resize", fit); fit();
+
+  /* ---------- slide 3: search-space chart (log scale) */
+  {
+    const svg = $("#ceChart");
+    const L = 60, R = 520, T = 22, B = 250, xm = 388, ym = 200;
+    const X = n => L + (n / xm) * (R - L), Y = e => B - (e / ym) * (B - T);
+    let h = "";
+    [0, 50, 100, 150, 200].forEach(e => { h += `<line class="ax" x1="${L}" x2="${R}" y1="${Y(e)}" y2="${Y(e)}" opacity="${e ? .55 : 1}"/><text x="${L - 10}" y="${Y(e) + 4}" text-anchor="end">10${e ? "^" + e : "⁰"}</text>`; });
+    [0, 100, 200, 300, 388].forEach(n => { h += `<text x="${X(n)}" y="${B + 22}" text-anchor="middle">${n}</text>`; });
+    h += `<text x="${(L + R) / 2}" y="${B + 42}" text-anchor="middle">number of products N</text>`;
+    h += `<line class="ref" x1="${L}" x2="${R}" y1="${Y(80)}" y2="${Y(80)}"/><text x="${L + 8}" y="${Y(80) - 8}" style="fill:var(--src-T)">≈ 10^80 atoms in the observable universe</text>`;
+    const e388 = 388 * Math.log10(3);
+    h += `<path class="curve draw" pathLength="1" style="--d:.7s" d="M${X(0)} ${Y(0)} L${X(388)} ${Y(e388)}"/>`;
+    h += `<circle cx="${X(388)}" cy="${Y(e388)}" r="7" fill="var(--green)" class="fade" style="--d:2s"/>`;
+    h += `<text x="${X(388) - 12}" y="${Y(e388) - 14}" text-anchor="end" class="fade" style="--d:2s;fill:var(--ink);font-weight:600">3^388 ≈ 1.33 × 10^185</text>`;
+    svg.innerHTML = h.replace(/10\^(\d+)/g, (m, p) => "10" + [...p].map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join("")).replace(/3\^388/g, "3³⁸⁸");
+  }
+
+  /* ---------- slide 3: one small illustration per method */
+  {
+    const W = 284, H = 56;
+    // brute force: every product splits each branch in three, until it is a solid wedge
+    let h = `<defs><linearGradient id="gBrute" x1="0" x2="1"><stop offset="0" stop-color="var(--red)" stop-opacity=".55"/><stop offset="1" stop-color="var(--red)" stop-opacity=".04"/></linearGradient></defs>`;
+    let prev = [[6, 28]];
+    for (let d = 1; d <= 4; d++) {
+      const n = 3 ** d, x = 6 + d * 46, cur = [];
+      for (let i = 0; i < n; i++) cur.push([x, 3 + (i + .5) * (H - 6) / n]);
+      cur.forEach((p, i) => { const q = prev[Math.floor(i / 3)]; h += `<path class="br draw" pathLength="1" style="--d:${1 + d * .22}s" d="M${q[0]} ${q[1]}L${p[0]} ${p[1]}"/>`; });
+      prev = cur;
+    }
+    h += `<path class="wedge fade" style="--d:2.05s" d="M190 3L${W} -8L${W} ${H + 8}L190 ${H - 3}Z"/>`;
+    h += `<text class="hot fade" style="--d:2.3s" x="${W}" y="33" text-anchor="end">10¹⁸⁵</text>`;
+    $("#mBrute").innerHTML = h;
+
+    // greedy: fills the budget bar item by item, then nothing fits the last ¥1.01 (axis stretched above ¥20)
+    const X = v => v <= 20 ? 4 + v / 20 * 120 : 124 + (v - 20) / 5 * 156;
+    h = `<rect class="track" x="${X(0)}" y="20" width="${X(25) - X(0)}" height="16" rx="4"/>`;
+    h += `<rect class="band" x="${X(24.5)}" y="14" width="${X(25) - X(24.5)}" height="28" rx="3"/>`;
+    let acc = 0;
+    [6.90, 7.19, 6.90, 1.50, 1.50].forEach((v, i) => { h += `<rect class="seg grow-x" style="--d:${1.1 + i * .28}s" x="${X(acc) + 1}" y="20" width="${X(acc + v) - X(acc) - 2}" height="16" rx="3"/>`; acc += v; });
+    h += `<rect class="gap fade" style="--d:2.7s" x="${X(23.99)}" y="20" width="${X(24.5) - X(23.99)}" height="16"/>`;
+    h += `<text x="${X(0)}" y="10">¥0</text><text x="${X(20)}" y="10" text-anchor="middle">¥20</text><text x="${X(25)}" y="10" text-anchor="end">¥24.50–25</text>`;
+    h += `<text class="hot fade" style="--d:2.8s" x="${X(24.5)}" y="53" text-anchor="end">stuck at ¥23.99 ✗</text>`;
+    $("#mGreedy").innerHTML = h;
+
+    // dynamic programming: the table fills cell by cell; a calorie rule stacks 1,201 copies of it
+    const cols = 12, rows = 3, cs = 12, g = 3, x0 = 2, y0 = 16, tw = cols * (cs + g) - g, th = rows * (cs + g) - g;
+    h = "";
+    for (let L = 2; L >= 1; L--) h += `<rect class="ghost fade" style="--d:${2.4 + (2 - L) * .15}s" x="${x0 + L * 8}" y="${y0 - L * 7}" width="${tw}" height="${th}" rx="3"/>`;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) h += `<rect class="cell" style="--d:${1.1 + (r + c) * .07}s" x="${x0 + c * (cs + g)}" y="${y0 + r * (cs + g)}" width="${cs}" height="${cs}" rx="2"/>`;
+    h += `<text class="fade" style="--d:2.1s" x="${x0 + tw + 26}" y="${y0 + 8}">373k cells ✓</text>`;
+    h += `<text class="blue fade" style="--d:2.6s" x="${x0 + tw + 26}" y="${y0 + 30}">+kcal ×1,201</text>`;
+    $("#mDP").innerHTML = h;
+
+    // MILP: bounds prune branches (✕) without exploring them; one bold path reaches the proven best (★)
+    const N = { r: [8, 28], a: [68, 13], b: [68, 44], c: [128, 4], d: [128, 24], e: [188, 15], f: [188, 35], g: [128, 38], k: [128, 52] };
+    const ln = (p, q, cls, d) => `<path class="${cls}${d ? " draw" : ""}" ${d ? `pathLength="1" style="--d:${d}s"` : ""} d="M${N[p][0]} ${N[p][1]}L${N[q][0]} ${N[q][1]}"/>`;
+    h = ln("r", "b", "edge") + ln("a", "c", "edge") + ln("d", "f", "edge") + ln("b", "g", "edge far") + ln("b", "k", "edge far");
+    h += ln("r", "a", "win", 1.2) + ln("a", "d", "win", 1.55) + ln("d", "e", "win", 1.9);
+    ["r", "a", "d"].forEach((k, i) => { h += `<circle class="node fade" style="--d:${1.15 + i * .35}s" cx="${N[k][0]}" cy="${N[k][1]}" r="3.5"/>`; });
+    [["b", 1.5], ["c", 1.85], ["f", 2.2]].forEach(([k, d]) => { h += `<text class="cut fade" style="--d:${d}s" x="${N[k][0]}" y="${N[k][1] + 4.5}" text-anchor="middle">✕</text>`; });
+    h += `<text class="ink fade" style="--d:2.35s;font-size:18px" x="${N.e[0]}" y="${N.e[1] + 6}" text-anchor="middle">★</text>`;
+    h += `<text class="ink fade" style="--d:2.6s" x="${W}" y="23" text-anchor="end">gap 0 %</text><text class="fade" style="--d:2.75s;fill:var(--ink-2)" x="${W}" y="40" text-anchor="end">0.1 s</text>`;
+    $("#mMilp").innerHTML = h;
+  }
+
+  /* ---------- slide 10: branch-and-cut tree */
+  const treeSteps = [];
+  {
+    const svg = $("#tree");
+    const W = 186, H = 44;
+    const nodes = [
+      ["root", 310, 30, "ORIGINAL MILP", "", 1],
+      ["lp", 310, 115, "LP RELAXATION", "", 2],
+      ["br", 310, 200, "BRANCH", "", 3],
+      ["a", 160, 290, "BRANCH A", "", 3],
+      ["b", 460, 290, "BRANCH B", "", 3],
+      ["pr", 160, 380, "PRUNE", "prune", 4],
+      ["fe", 460, 380, "FEASIBLE", "ok", 5],
+      ["best", 460, 450, "BEST SOLUTION", "best", 5],
+    ];
+    const P = Object.fromEntries(nodes.map(n => [n[0], n]));
+    const edges = [["root", "lp", 2, ""], ["lp", "br", 3, ""], ["br", "a", 3, ""], ["br", "b", 3, ""], ["a", "pr", 4, "red"], ["b", "fe", 5, "grn"], ["fe", "best", 5, "grn"]];
+    let h = "";
+    edges.forEach(([f, t, s, c]) => { const A = P[f], Bn = P[t]; h += `<path class="te ${c}" data-s="${s}" pathLength="1" d="M${A[1]} ${A[2] + H / 2} C ${A[1]} ${(A[2] + Bn[2]) / 2 + 10}, ${Bn[1]} ${(A[2] + Bn[2]) / 2 - 10}, ${Bn[1]} ${Bn[2] - H / 2}"/>`; });
+    nodes.forEach(([id, x, y, t, cls, s]) => { h += `<g class="tn ${cls}" data-s="${s}" data-id="${id}"><rect x="${x - W / 2}" y="${y - H / 2}" width="${W}" height="${H}" rx="${H / 2}"/><text x="${x}" y="${y}">${t}</text></g>`; });
+    h += `<text class="note" data-s="1" x="${310 + W / 2 + 14}" y="34">smaller, tighter model</text>`;
+    h += `<text class="note" data-s="2" x="${310 + W / 2 + 14}" y="119">upper bound on Z</text>`;
+    h += `<text class="note" data-s="4" x="160" y="426" text-anchor="middle" style="fill:#f0a893">✕ cannot beat incumbent</text>`;
+    h += `<text class="note" data-s="5" x="${460 - W / 2 - 14}" y="454" text-anchor="end" style="fill:var(--lime)">best feasible = bound → optimal</text>`;
+    svg.innerHTML = h;
+    treeSteps.push(k => {
+      $$("[data-s]", svg).forEach(el => el.classList.toggle("show", +el.dataset.s <= k + 1));
+      $('[data-id="a"]', svg).classList.toggle("dimmed", k >= 3);
+    });
+  }
+  function applyAlgo(slide, k) {
+    $$(".astep", slide).forEach((s, i) => { s.classList.toggle("on", i === k); s.classList.toggle("done", i < k); });
+    treeSteps[0](k);
+  }
+
+  /* ---------- slide 5: guided tour of the builder screenshot */
+  const TOUR = [ // [x, y, w, h] in page px of the 1440-wide capture
+    [116, 1943, 618, 638], [116, 558, 1208, 424], [762, 1943, 562, 705], [116, 2919, 1208, 640], [1125, 4030, 215, 92]];
+  const VIEW_H = 578, PAGE_H = 5600;
+  function applyTour(slide, k) {
+    $$(".tour-step", slide).forEach((s, i) => s.classList.toggle("on", i === k));
+    const page = $("#bfPage"), ring = $("#bfRing");
+    const sc = page.parentElement.clientWidth / 1440 || 0.5833;
+    if (k < 0) { ring.classList.remove("on"); page.style.transform = `scale(${sc})`; return; }
+    const [x, y, w, h] = TOUR[k], pad = 16;
+    const center = k === 4 ? y + 260 : y + Math.min(h, VIEW_H / sc) / 2;
+    const top = Math.max(0, Math.min(PAGE_H - VIEW_H / sc, center - VIEW_H / sc / 2));
+    page.style.transform = `scale(${sc}) translateY(${-top}px)`;
+    Object.assign(ring.style, { left: x - pad + "px", top: y - pad + "px", width: w + pad * 2 + "px", height: h + pad * 2 + "px" });
+    ring.classList.add("on");
+    $("#bfNum").textContent = String(k + 1).padStart(2, "0");
+  }
+
+  /* ---------- slide 11: the inputs flow through the model, one step per click */
+  const PRED = { last: -1, timers: [], rafs: [] };
+  const predEls = slide => $$("[data-k]", slide);
+  function predClear() {
+    PRED.timers.forEach(clearTimeout); PRED.timers = [];
+    PRED.rafs.forEach(cancelAnimationFrame); PRED.rafs = [];
+    $$(".s-pred .flyer").forEach(f => f.remove());
+  }
+  const resText = el => (el.dataset.pre || "") + el.dataset.v;
+  function predSet(slide, k) {                       // the finished state of step k, no motion
+    predEls(slide).forEach(el => {
+      const on = +el.dataset.k <= k;
+      el.classList.toggle("on", on);
+      if (el.classList.contains("res")) el.textContent = resText(el);
+    });
+    slide.classList.toggle("stepping", k >= 1 && k <= 3);
+    $$(".mblock", slide).forEach(b => { const n = +b.dataset.b; b.classList.toggle("act", n === k); b.classList.toggle("done", n < k); });
+  }
+  function countTo(el, dur) {                        // 0 → value, keeping the value's decimals
+    const v = +el.dataset.v, dec = (el.dataset.v.split(".")[1] || "").length, pre = el.dataset.pre || "";
+    let t0;
+    const tick = t => {
+      t0 ??= t;
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + (v * e).toFixed(dec);
+      if (p < 1) PRED.rafs.push(requestAnimationFrame(tick)); else el.textContent = resText(el);
+    };
+    PRED.rafs.push(requestAnimationFrame(tick));
+  }
+  function fly(slide, from, to, done) {               // a value chip travels on a curve from its source to its slot
+    const L = slide.getBoundingClientRect(), sc = L.width / 1600;
+    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    const f = document.createElement("span");
+    f.className = "flyer"; f.textContent = (to.querySelector(".val") || to).textContent.trim();
+    slide.append(f);
+    const w = f.offsetWidth, h = f.offsetHeight;
+    const P0 = [(a.left + a.width / 2 - L.left) / sc - w / 2, (a.top + a.height / 2 - L.top) / sc - h / 2];
+    const P2 = [(b.left + b.width / 2 - L.left) / sc - w / 2, (b.top + b.height / 2 - L.top) / sc - h / 2];
+    const P1 = [(P0[0] + P2[0]) / 2, Math.min(P0[1], P2[1]) - 70 - Math.abs(P2[0] - P0[0]) * .08];
+    from.classList.remove("src-hl"); void from.offsetWidth; from.classList.add("src-hl");
+    const dur = 820; let t0;
+    const tick = t => {
+      t0 ??= t;
+      const p = Math.min(1, (t - t0) / dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, u = 1 - e;
+      const x = u * u * P0[0] + 2 * u * e * P1[0] + e * e * P2[0], y = u * u * P0[1] + 2 * u * e * P1[1] + e * e * P2[1];
+      const s = 1 + .22 * Math.sin(Math.PI * e);
+      f.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+      f.style.opacity = p < .08 ? p / .08 : p > .92 ? (1 - p) / .08 : 1;
+      if (p < 1) PRED.rafs.push(requestAnimationFrame(tick)); else { f.remove(); done(); }
+    };
+    PRED.rafs.push(requestAnimationFrame(tick));
+  }
+  function playPred(slide, k) {                       // animate step k (state k-1 is already showing)
+    slide.classList.toggle("stepping", k <= 3);
+    $$(".mblock", slide).forEach(b => { const n = +b.dataset.b; b.classList.toggle("act", n === k); b.classList.toggle("done", n < k); });
+    predEls(slide).filter(el => +el.dataset.k === k).forEach(el => {
+      el.classList.remove("on");
+      PRED.timers.push(setTimeout(() => {
+        const land = () => {
+          el.classList.add("on");
+          if (el.classList.contains("res")) countTo(el, el.id && el.id.startsWith("e") && el.closest(".agg") ? 900 : 550);
+          if (el.dataset.from) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+        };
+        const src = el.dataset.from && document.getElementById(el.dataset.from);
+        if (src) fly(slide, src, el, land); else land();
+      }, +(el.dataset.t || 0)));
+    });
+  }
+  function applyPred(slide, k) {
+    predClear();
+    k = Math.max(0, k);
+    if (k >= 1 && k === PRED.last + 1 && !reduce) { predSet(slide, k - 1); playPred(slide, k); }
+    else predSet(slide, k);
+    PRED.last = k;
+  }
+  const stepFns = { "s-tour": applyTour, "s-algo": applyAlgo, "s-pred": applyPred, "s-live": (s, k) => s.classList.toggle("web", k >= 1) };
+  function applyStep(slide, k) { for (const c in stepFns) if (slide.classList.contains(c)) stepFns[c](slide, k); }
+
+  /* ---------- slide 7: a pulse travels along the pipeline */
+  let flowTimer;
+  function playFlow(on) {
+    clearInterval(flowTimer);
+    const nodes = $$(".s-llm .node");
+    nodes.forEach(n => n.classList.remove("lit"));
+    if (!on || reduce) return;
+    let i = 0;
+    const tick = () => { nodes.forEach(n => n.classList.remove("lit")); nodes[i % nodes.length].classList.add("lit"); i++; };
+    setTimeout(() => { tick(); flowTimer = setInterval(tick, 900); }, 1300);
+  }
+  /* ---------- slide 6: the real website, opened with the Lawson ¥25 inputs (same case as the prediction slide) */
+  const LIVE_PRESET = { sources: ["L"], budget: 25, priority: "protein", categories: ["meat"], must: ["NQ00699", "NQ00680"] };
+  const liveFrame = $("#liveFrame"), liveCover = $("#liveCover");
+  // the website reads its settings from the link; the message is a fallback for hosts that drop query strings
+  const liveURL = () => "nutriqo-site.html?preset=" + encodeURIComponent(JSON.stringify(LIVE_PRESET)) + "#builder";
+  function liveLoad(force) {
+    if (liveFrame.dataset.loaded && !force) return;
+    liveFrame.dataset.loaded = "1";
+    liveCover.classList.remove("gone");
+    liveFrame.src = "about:blank";
+    setTimeout(() => { liveFrame.src = liveURL(); }, 40);
+  }
+  // a page loading in the background must never keep the keyboard away from the slides
+  const reclaimFocus = () => { if (!slides[cur]?.classList.contains("web") && document.activeElement === liveFrame) { liveFrame.blur(); window.focus(); } };
+  liveFrame.addEventListener("load", () => {
+    if (!liveFrame.src.includes("nutriqo-site")) return;
+    try { liveFrame.contentWindow.postMessage({ type: "nutriqo-preset", preset: LIVE_PRESET }, "*"); } catch (e) {}
+    setTimeout(() => liveCover.classList.add("gone"), 300);
+    [0, 300, 1200].forEach(ms => setTimeout(reclaimFocus, ms));
+  });
+  addEventListener("blur", () => setTimeout(reclaimFocus, 0));
+  const liveBox = $(".s-live .live-frame");
+  ["click", "contextmenu", "mousedown"].forEach(ev => liveBox.addEventListener(ev, e => e.stopPropagation()));
+  $(".s-live [data-qr='go']").addEventListener("click", e => { e.stopPropagation(); e.currentTarget.blur(); nextStep(); });
+  $(".s-live .live-bar").addEventListener("click", e => {
+    const b = e.target.closest("[data-live]"); if (!b) return;
+    b.blur(); window.focus();
+    if (b.dataset.live === "reset") liveLoad(true);
+    else if (b.dataset.live === "prev") go(cur - 1);
+    else go(cur + 1);
+  });
+  /* ---------- slide 12: fan of the three LLM-only screenshots, click to enlarge */
+  const CMP = { front: 0, timer: 0, hold: false };
+  const cmpShots = $$(".s-cmp .fan .shot"), cmpRows = $$(".s-cmp .rrow");
+  function cmpShow(k) {
+    CMP.front = k;
+    cmpShots.forEach(el => {
+      const r = String((+el.dataset.k - k + 3) % 3);
+      if (el.dataset.r === "0" && r !== "0" && !reduce) { el.classList.remove("back"); void el.offsetWidth; el.classList.add("back"); }
+      el.dataset.r = r;
+    });
+    cmpRows.forEach(el => el.classList.toggle("on", +el.dataset.k === k));
+  }
+  function cmpCycle(on) {
+    clearInterval(CMP.timer);
+    if (on && !reduce) CMP.timer = setInterval(() => { if (!CMP.hold) cmpShow((CMP.front + 1) % 3); }, 3800);
+  }
+  const lb = $("#lightbox"), lbImg = $("#lightbox img"), lbCap = $("#lightbox p");
+  const lbOpen = (src, cap) => { lbImg.src = src; lbImg.alt = cap; lbCap.textContent = cap; lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); };
+  const lbClose = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); };
+  cmpShots.forEach(el => el.addEventListener("click", e => {
+    e.stopPropagation(); el.blur();
+    if (el.dataset.r === "0") lbOpen(el.dataset.zoom, el.dataset.cap); else cmpShow(+el.dataset.k);
+  }));
+  cmpRows.forEach(el => el.addEventListener("mouseenter", () => cmpShow(+el.dataset.k)));
+  const cmpA = $(".s-cmp .cA");
+  cmpA.addEventListener("mouseenter", () => { CMP.hold = true; });
+  cmpA.addEventListener("mouseleave", () => { CMP.hold = false; });
+  lb.addEventListener("click", e => { e.stopPropagation(); lbClose(); });
+  lb.addEventListener("contextmenu", e => { e.preventDefault(); e.stopPropagation(); lbClose(); });
+  addEventListener("keydown", e => { if (lb.classList.contains("open")) { e.preventDefault(); e.stopImmediatePropagation(); lbClose(); } }, true);
+
+  const hooks = {
+    "s-llm": playFlow,
+    "s-cmp": on => { if (on) { cmpShow(0); cmpCycle(true); } else { cmpCycle(false); lbClose(); } },
+    "s-tour": on => { if (on) liveLoad(); },   // warm up the live demo one slide early
+    "s-pred": on => { if (!on) { predClear(); PRED.last = -1; } },
+    "s-live": on => { if (on) liveLoad(); },
+  };
+
+  /* ---------- count-up numbers */
+  const fmt = n => Math.round(n).toLocaleString("en-US");
+  function countUp(root, on) {
+    $$(".count", root).forEach((el, i) => {
+      cancelAnimationFrame(el._raf);
+      const to = +el.dataset.to;
+      if (!on) { el.textContent = "0"; return; }
+      if (reduce) { el.textContent = fmt(to); return; }
+      const dur = +(el.dataset.dur || 1600), delay = 400 + i * 60; let t0;
+      const tick = t => {
+        t0 ??= t;
+        const p = Math.min(1, Math.max(0, (t - t0 - delay) / dur));
+        el.textContent = fmt(to * (1 - Math.pow(2, -10 * p)));
+        if (p < 1) el._raf = requestAnimationFrame(tick); else el.textContent = fmt(to);
+      };
+      el._raf = requestAnimationFrame(tick);
+    });
+  }
+
+  /* ---------- chrome */
+  $("#dots").innerHTML = slides.map((s, i) => (s.dataset.backup === "A" ? '<span class="gap"></span>' : "") + "<i></i>").join("");
+  function rollText(holder, text, dir) {
+    const old = holder.lastElementChild;
+    if (old && old.textContent === text) return;
+    [...holder.children].slice(0, -1).forEach(c => c.remove());
+    const nu = document.createElement("span"); nu.textContent = text; holder.append(nu);
+    if (!old || reduce) { old?.remove(); return; }
+    const o = { duration: 650, easing: "cubic-bezier(.22,1,.36,1)" };
+    old.animate([{ transform: "none", opacity: 1 }, { transform: `translateY(${-dir * 110}%)`, opacity: 0 }], { ...o, fill: "forwards" }).onfinish = () => old.remove();
+    nu.animate([{ transform: `translateY(${dir * 110}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], o);
+  }
+  function updateChrome(dir) {
+    const s = slides[cur], steps = +(s.dataset.steps || 1);
+    const frac = (cur + (steps > 1 ? step / (steps - 1) * .999 : 0)) / (N - 1);
+    $("#progress").style.transform = `scaleX(${Math.min(1, frac)})`;
+    $$("#dots i").forEach((d, i) => d.classList.toggle("on", i === cur));
+    document.body.classList.toggle("on-dark", s.classList.contains("s-algo"));
+    document.body.classList.toggle("on-live", s.classList.contains("s-live"));
+    const b = s.dataset.backup;
+    rollText($("#nowNum"), b ? "Backup " + b : String(cur + 1).padStart(2, "0"), dir);
+    $("#totNum").textContent = b ? "" : "/ " + MAIN;
+    rollText($("#secName"), s.dataset.name, dir);
+    try { history.replaceState(null, "", "#" + (cur + 1)); } catch (e) {}
+  }
+
+  /* ---------- slide transitions */
+  const EASE = "cubic-bezier(.22,1,.36,1)", EASE_IO = "cubic-bezier(.65,0,.35,1)";
+  const enterFrames = (type, dir) =>
+    type === "wipe" ? [{ clipPath: `inset(${dir > 0 ? "100%" : "0%"} 0% ${dir > 0 ? "0%" : "100%"} 0% round 48px)` }, { clipPath: "inset(0% 0% 0% 0% round 0px)" }]
+    : type === "circle" ? [{ clipPath: "circle(0% at 50% 100%)" }, { clipPath: "circle(150% at 50% 100%)" }]
+    : [{ opacity: 0, transform: `translateY(${dir * 70}px)` }, { opacity: 1, transform: "none" }];
+
+  let token = 0;
+  const leave = el => {
+    el.getAnimations().forEach(a => a.cancel());
+    el.classList.remove("current", "in"); el.style.zIndex = "";
+    countUp(el, false); for (const c in hooks) if (el.classList.contains(c)) hooks[c](false);
+  };
+  function go(n, force) {
+    n = Math.max(0, Math.min(N - 1, n));
+    if (n === cur && !force) return;
+    const my = ++token;
+    const dir = n >= cur ? 1 : -1, prev = slides[cur], next = slides[n];
+    const type = (dir > 0 ? next.dataset.transition : prev?.dataset.transition) || "rise";
+    // Any slide still on screen from an interrupted transition is cleared at once,
+    // so at most two slides (outgoing + incoming) are ever visible.
+    slides.forEach(sl => { if (sl !== prev && sl !== next && sl.classList.contains("current")) leave(sl); });
+    anims.forEach(a => a.cancel()); anims = [];
+    if (prev) prev.getAnimations().forEach(a => a.cancel());
+    next.getAnimations().forEach(a => a.cancel());
+    cur = n;
+    step = dir < 0 && next.dataset.steps ? +next.dataset.steps - 1 : 0;
+    next.classList.add("current"); next.classList.remove("in");
+    next.style.zIndex = 3; if (prev) prev.style.zIndex = 2;
+    if (next.dataset.steps) applyStep(next, dir < 0 ? step : -1);
+    const kick = () => {
+      if (my !== token) return;
+      void next.offsetWidth;
+      next.classList.add("in");
+      countUp(next, true);
+      for (const c in hooks) if (next.classList.contains(c)) hooks[c](true);
+      if (next.dataset.steps) setTimeout(() => { if (my === token) applyStep(next, step); }, 650);
+    };
+    if (reduce || !prev) { if (prev) leave(prev); kick(); updateChrome(dir); return; }
+    const reverse = dir < 0 && (prev.dataset.transition === "wipe" || prev.dataset.transition === "circle");
+    let out, inn;
+    if (reverse) {
+      prev.style.zIndex = 3; next.style.zIndex = 2;
+      out = prev.animate(enterFrames(prev.dataset.transition, 1).reverse(), { duration: 900, easing: EASE_IO, fill: "both" });
+      inn = next.animate([{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 900, easing: EASE, fill: "both" });
+    } else {
+      const big = type !== "rise";
+      out = prev.animate([{ opacity: 1, transform: "none" }, { opacity: big ? .4 : 0, transform: `translateY(${-dir * (big ? 20 : 50)}px) scale(.96)` }], { duration: big ? 1000 : 700, easing: EASE, fill: "both" });
+      inn = next.animate(enterFrames(type, dir), { duration: big ? 1050 : 950, delay: big ? 0 : 120, easing: big ? EASE_IO : EASE, fill: "both" });
+    }
+    anims = [out, inn];
+    out.onfinish = () => { if (my === token) leave(prev); };
+    inn.onfinish = () => { if (my === token) inn.cancel(); };
+    setTimeout(kick, type === "rise" ? 120 : 250);
+    updateChrome(dir);
+  }
+  function nextStep() {
+    const s = slides[cur], steps = +(s.dataset.steps || 1);
+    if (step < steps - 1) { step++; applyStep(s, step); updateChrome(1); return; }
+    go(cur + 1);
+  }
+  function prevStep() {
+    const s = slides[cur];
+    if (s.dataset.steps && step > 0) { step--; applyStep(s, step); updateChrome(-1); return; }
+    go(cur - 1);
+  }
+
+  /* ---------- input: mouse clicks and arrow keys only (PageUp/PageDown for presentation clickers) */
+  addEventListener("click", e => { if (e.button === 0) nextStep(); });
+  addEventListener("contextmenu", e => { e.preventDefault(); prevStep(); });
+  addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (["ArrowRight", "ArrowDown", "PageDown"].includes(e.key)) { e.preventDefault(); nextStep(); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); prevStep(); }
+    else if (e.key === "f" || e.key === "F") {
+      try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {}); } catch (err) {}
+    } else if (e.key === " ") e.preventDefault();
+  });
+  addEventListener("wheel", e => e.preventDefault(), { passive: false });
+
+  const start = Math.min(N, Math.max(1, parseInt(location.hash.slice(1)) || 1)) - 1;
+  const boot = () => go(start, true);
+  (document.fonts?.ready || Promise.resolve()).then(boot);
+}
+</script>

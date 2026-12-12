@@ -1,0 +1,26 @@
+HOW TO RUN THE LLM-ONLY TEST
+1. Open a NEW chat in ChatGPT (or DeepSeek / Kimi / Claude, but use the same one for all three runs).
+2. Attach lawson_meat_catalogue.csv (from this folder) and paste everything between the two lines below.
+3. Do NOT let it run code: if it offers to use Python or a code tool, say "answer directly, no code".
+4. Take a screenshot of its answer.
+5. Repeat in 2 more NEW chats (3 runs in total), so we can measure whether it gives the same answer each time.
+6. Send all three screenshots (or the copied text) back to Claude, and say which model you used.
+
+------------------------------------------------------------------------------------------------
+I am a student shopping at the Lawson convenience store on campus. The attached CSV lists the
+149 meat products available there, with price (yuan), protein (g) and energy (kcal) per unit.
+
+Recommend a shopping basket under these rules:
+- Total cost must be at most 25.00 yuan, and at least 24.50 yuan (use almost all of the budget).
+- The basket must include at least 1 "Orleans Chicken Drumstick" and at least 1
+  "Lawson UFO Sandwich (Cheese Beef Patty)".
+- At most 2 units of any one product.
+- Only products from the attached list.
+
+Goal: a high-protein basket. Each unit of a product earns 0.2 + protein_g / 10 points.
+Make the total points as high as possible.
+
+Answer with:
+1. A table: product name, quantity, unit price, line cost, protein per unit.
+2. Total cost, total protein (g), and total points.
+------------------------------------------------------------------------------------------------

@@ -1,0 +1,6 @@
+* text=auto
+*.bat text eol=crlf
+*.jpg binary
+*.png binary
+presentation/nutriqo-*.html linguist-generated
+website/*_Standalone.html linguist-generated

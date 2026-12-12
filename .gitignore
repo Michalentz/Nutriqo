@@ -1,0 +1,33 @@
+# COPT licence files are personal: never commit them
+license.dat
+license.key
+license*.dat
+license*.key
+*.lic
+key.txt
+copt/
+
+# secrets
+.env
+.env.*
+*.pem
+
+# raw data workbooks and archives
+*.xlsx
+!website/data/*.xlsx
+*.zip
+
+# generated
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+presentation/source/index.html
+website/pipeline/untranslated.txt
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>Nutriqo v5.0 · Campus food basket optimizer</title>
+<meta name="description" content="Bilingual campus food optimizer for CUHK-Shenzhen: get the most out of your budget with MILP and COPT, across Tmall Campus, Lawson and FamilyMart." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2317301f'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23c6ef6e' stroke-width='6'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%23c6ef6e'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- ================================================================ header -->
+<header class="nav" id="nav">
+  <a class="brand" href="#/overview" aria-label="Nutriqo home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="30" cy="34" r="15" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="46" cy="17" r="6" fill="currentColor"/></svg></span>
+    <span class="brand-word">nutriqo<span class="dot">.</span></span>
+    <span class="brand-ver">5.0</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#/overview" data-route="overview" data-i18n="nav.overview">Overview</a>
+    <a href="#/builder" data-route="builder" data-i18n="nav.builder">Basket Builder</a>
+    <a href="#/library" data-route="library" data-i18n="nav.library">Food Library</a>
+    <a href="#/lab" data-route="lab" data-i18n="nav.lab">Optimization Lab</a>
+    <span class="nav-pill" aria-hidden="true"></span>
+  </nav>
+  <div class="nav-right">
+    <span class="solver-pill" id="solverPill" title=""><i></i><span data-i18n="solver.checking">Checking solver…</span></span>
+    <div class="lang" role="group" aria-label="Language / 语言">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span data-i18n="nav.menu">Menu</span><i aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav aria-label="Mobile">
+    <a href="#/overview" data-route="overview"><small>01</small><span data-i18n="nav.overview">Overview</span></a>
+    <a href="#/builder" data-route="builder"><small>02</small><span data-i18n="nav.builder">Basket Builder</span></a>
+    <a href="#/library" data-route="library"><small>03</small><span data-i18n="nav.library">Food Library</span></a>
+    <a href="#/lab" data-route="lab"><small>04</small><span data-i18n="nav.lab">Optimization Lab</span></a>
+  </nav>
+</div>
+
+<main id="main">
+<!-- ================================================================ OVERVIEW -->
+<section class="page" data-page="overview" aria-labelledby="ovTitle">
+  <div class="hero">
+    <div class="hero-grid wrap">
+      <div class="hero-copy">
+        <p class="label reveal" data-i18n="ov.eyebrow">CUHK-Shenzhen · Campus food optimizer</p>
+        <h1 id="ovTitle" class="display">
+          <span class="line"><span class="split" data-i18n="ov.h1a">Eat smarter.</span></span>
+          <span class="line"><span class="split serif accent" data-i18n="ov.h1b">Spend better.</span></span>
+        </h1>
+        <p class="lead reveal" data-d="2" data-i18n="ov.lead">Nutriqo helps CUHK-Shenzhen students discover affordable, nutritionally balanced meals using mathematical optimization.</p>
+        <div class="cta-row reveal" data-d="3">
+          <a class="btn btn-primary btn-lg magnetic" href="#/builder"><span data-i18n="ov.cta">Build My Basket</span><i class="arrow" aria-hidden="true">→</i></a>
+          <a class="btn btn-ghost btn-lg" href="#how" data-scrollto="how"><span data-i18n="ov.how">How it works</span></a>
+        </div>
+      </div>
+      <figure class="hero-visual reveal" data-d="2" aria-labelledby="ringNote">
+        <div class="ring-wrap parallax" data-speed="-0.06">
+          <svg class="rings" id="heroRings" viewBox="0 0 400 400" role="img" aria-label=""></svg>
+          <div class="ring-center"><b id="ringTotal">0</b><span data-i18n="ov.ringCenter">listings</span></div>
+        </div>
+        <ul class="ring-legend" id="ringLegend"></ul>
+        <figcaption id="ringNote" class="label muted" data-i18n="ov.ringNote">Share of catalogue by source</figcaption>
+      </figure>
+    </div>
+    <a class="scroll-cue" href="#stats" data-scrollto="stats"><span data-i18n="ov.scroll">Scroll</span><i aria-hidden="true"></i></a>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+  <section class="stats wrap" id="stats">
+    <div class="stat reveal"><b class="count" data-count="listings">0</b><span data-i18n="ov.stat.listings">Priced food listings</span></div>
+    <div class="stat reveal" data-d="1"><b class="count" data-count="sources">0</b><span data-i18n="ov.stat.sources">Campus food sources</span></div>
+    <div class="stat reveal" data-d="2"><b class="count" data-count="halls">0</b><span data-i18n="ov.stat.halls">Stores & branches</span></div>
+    <div class="stat reveal" data-d="3"><b class="count" data-count="opt">0</b><span data-i18n="ov.stat.opt">Ready for optimization</span></div>
+  </section>
+
+  <section class="statement wrap">
+    <p class="label reveal" data-i18n="ov.q.label">The question</p>
+    <p class="statement-text words" id="statementText" data-i18n="ov.q.text"></p>
+    <p class="statement-sub reveal" data-i18n="ov.q.sub"></p>
+  </section>
+
+  <section class="sources wrap">
+    <div class="section-head">
+      <p class="label reveal" data-i18n="ov.src.label">Four sources, one catalogue</p>
+      <h2 class="h2"><span class="line"><span class="split" data-i18n="ov.src.title">Every listing on campus, in one place.</span></span></h2>
+    </div>
+    <div class="source-grid" id="sourceGrid"></div>
+  </section>
+
+  <section class="how dark" id="how">
+    <div class="wrap how-grid">
+      <div class="how-sticky">
+        <p class="label" data-i18n="ov.how.label">How it works</p>
+        <h2 class="h2"><span class="line"><span class="split" data-i18n="ov.how.title">From preferences to a proven answer.</span></span></h2>
+        <div class="how-visual" id="howVisual" aria-hidden="true">
+          <div class="hv hv-1"><div class="dots" id="hvDots"></div></div>
+          <div class="hv hv-2"><code>max&nbsp; Σ vᵢxᵢ</code><code>s.t.&nbsp; 0.98·B ≤ Σ pᵢxᵢ ≤ B</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Σ_{i∈c} xᵢ ≥ 1 &nbsp;∀ c</code><code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; xᵢ ∈ {0,…,Q}</code></div>
+          <div class="hv hv-3"><svg viewBox="0 0 220 150"><g class="tree"><line x1="110" y1="18" x2="55" y2="70"/><line x1="110" y1="18" x2="165" y2="70"/><line x1="55" y1="70" x2="28" y2="125"/><line x1="55" y1="70" x2="82" y2="125"/><line x1="165" y1="70" x2="140" y2="125"/><line x1="165" y1="70" x2="192" y2="125"/><circle cx="110" cy="18" r="9"/><circle cx="55" cy="70" r="9"/><circle cx="165" cy="70" r="9" class="pruned"/><circle cx="28" cy="125" r="9" class="pruned"/><circle cx="82" cy="125" r="9" class="best"/><circle cx="140" cy="125" r="9" class="pruned"/><circle cx="192" cy="125" r="9" class="pruned"/></g></svg></div>
+          <div class="hv hv-4"><ul><li><i>✓</i>¥ ≤ B</li><li><i>✓</i>¥ ≥ 0.98·B</li><li><i>✓</i>xᵢ ≤ Q</li><li><i>✓</i>1 store</li></ul></div>
+        </div>
+      </div>
+      <ol class="how-steps">
+        <li class="how-step" data-step="1"><span class="num">01</span><h3 data-i18n="ov.how.1t">Filter</h3><p data-i18n="ov.how.1d"></p></li>
+        <li class="how-step" data-step="2"><span class="num">02</span><h3 data-i18n="ov.how.2t">Model</h3><p data-i18n="ov.how.2d"></p></li>
+        <li class="how-step" data-step="3"><span class="num">03</span><h3 data-i18n="ov.how.3t">Solve</h3><p data-i18n="ov.how.3d"></p></li>
+        <li class="how-step" data-step="4"><span class="num">04</span><h3 data-i18n="ov.how.4t">Verify</h3><p data-i18n="ov.how.4d"></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="benefits wrap">
+    <div class="section-head">
+      <p class="label reveal" data-i18n="ov.ben.label">Why Nutriqo</p>
+      <h2 class="h2"><span class="line"><span class="split" data-i18n="ov.ben.title"></span></span></h2>
+    </div>
+    <div class="bento">
+      <article class="tile tile-a reveal"><span class="ico">✦</span><h3 data-i18n="ov.ben.1t"></h3><p data-i18n="ov.ben.1d"></p></article>
+      <article class="tile tile-b reveal" data-d="1"><span class="ico">¥</span><h3 data-i18n="ov.ben.2t"></h3><p data-i18n="ov.ben.2d"></p></article>
+      <article class="tile tile-c reveal" data-d="2"><span class="ico">◐</span><h3 data-i18n="ov.ben.3t"></h3><p data-i18n="ov.ben.3d"></p></article>
+      <article class="tile tile-d reveal"><span class="ico">⌂</span><h3 data-i18n="ov.ben.4t"></h3><p data-i18n="ov.ben.4d"></p></article>
+      <article class="tile tile-e reveal" data-d="1"><span class="ico">∑</span><h3 data-i18n="ov.ben.5t"></h3><p data-i18n="ov.ben.5d"></p></article>
+      <article class="tile tile-f reveal" data-d="2"><span class="ico">文</span><h3 data-i18n="ov.ben.6t"></h3><p data-i18n="ov.ben.6d"></p></article>
+    </div>
+  </section>
+
+  <section class="data wrap">
+    <div class="data-grid">
+      <div>
+        <p class="label reveal" data-i18n="ov.data.label">Data honesty</p>
+        <h2 class="h2"><span class="line"><span class="split" data-i18n="ov.data.title"></span></span></h2>
+        <p class="muted reveal" data-i18n="ov.data.sub"></p>
+      </div>
+      <div class="reveal" data-d="1">
+        <div class="confbar" id="confBar"></div>
+        <ul class="conf-legend" id="confLegend"></ul>
+        <h3 class="mini-title" data-i18n="ov.data.removed">Removed before import</h3>
+        <ul class="removed" id="removedList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-inner">
+      <h2 class="display-2"><span class="line"><span class="split" data-i18n="ov.cta.title"></span></span></h2>
+      <p class="reveal" data-i18n="ov.cta.sub"></p>
+      <a class="btn btn-lime btn-lg magnetic reveal" href="#/builder"><span data-i18n="ov.cta">Build My Basket</span><i class="arrow" aria-hidden="true">→</i></a>
+    </div>
+  </section>
+</section>
+
+<!-- ================================================================ BUILDER -->
+<section class="page" data-page="builder" aria-labelledby="bTitle">
+  <div class="page-head wrap">
+    <p class="label" data-i18n="b.eyebrow">Basket Builder</p>
+    <h1 id="bTitle" class="display-3"><span class="line"><span class="split" data-i18n="b.title">Fill your basket.</span></span></h1>
+    <p class="lead small" data-i18n="b.sub"></p>
+  </div>
+
+  <div class="builder wrap">
+    <!-- 01 budget -->
+    <section class="card step step-budget" id="stepBudget">
+      <header class="step-head"><span class="step-n">01</span><div><h2><label for="budgetInput" data-i18n="b.budget">Your Budget</label></h2><p data-i18n="b.budgetD"></p></div></header>
+      <div class="budget budget-xl">
+        <div class="budget-input"><span>¥</span><input id="budgetInput" type="number" inputmode="decimal" min="1" max="2000" step="0.5" value="50" aria-describedby="budgetErr budgetBand" /></div>
+        <div class="budget-side">
+          <input id="budgetSlider" class="range" type="range" min="0" max="1000" step="1" aria-label="Budget slider" />
+          <div class="range-scale" aria-hidden="true"></div>
+          <div class="chips" id="budgetChips"></div>
+        </div>
+      </div>
+      <p class="band-note" id="budgetBand" aria-live="polite"></p>
+      <p class="field-err" id="budgetErr" role="alert"></p>
+    </section>
+
+    <!-- 02 what -->
+    <section class="card step" id="stepWhat">
+      <header class="step-head"><span class="step-n">02</span><div><h2 data-i18n="b.what">What would you like?</h2><p data-i18n="b.whatD"></p></div></header>
+      <div class="cats" id="catGroup" role="group" aria-label="Categories"></div>
+      <div class="what-row">
+        <div class="what-col">
+          <h3 class="sub-h" data-i18n="b.diet">Diet</h3>
+          <div class="seg seg-3" role="radiogroup" aria-label="Diet" id="dietGroup"></div>
+          <p class="hint" data-i18n="b.dietD"></p>
+        </div>
+        <div class="what-col">
+          <h3 class="sub-h" data-i18n="b.coverH">Variety</h3>
+          <label class="switch"><input type="checkbox" id="coverCb" checked /><i aria-hidden="true"></i><span data-i18n="b.cover">At least one of each chosen category</span></label>
+          <p class="hint" id="coverHint" data-i18n="b.coverD"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="builder-grid">
+      <!-- 03 where -->
+      <section class="card step" id="stepShops">
+        <header class="step-head"><span class="step-n">03</span><div><h2 data-i18n="b.s1">Where?</h2><p data-i18n="b.s1d"></p></div></header>
+        <div class="seg seg-2 store-seg" role="radiogroup" aria-label="Stores" id="storesGroup">
+          <label class="seg-opt"><input type="radio" name="stores" value="1" checked /><span><b data-i18n="b.store1">One Store</b><small data-i18n="b.store1D"></small></span></label>
+          <label class="seg-opt"><input type="radio" name="stores" value="0" /><span><b data-i18n="b.store0">Anywhere</b><small data-i18n="b.store0D"></small></span></label>
+        </div>
+        <div class="shop-list" id="shopList"></div>
+      </section>
+      <!-- 04 priority -->
+      <section class="card step" id="stepPrio">
+        <header class="step-head"><span class="step-n">04</span><div><h2 data-i18n="b.s5">What matters most?</h2><p data-i18n="b.s5d"></p></div></header>
+        <div class="prio prio-list" role="radiogroup" aria-label="Priority" id="prioGroup"></div>
+      </section>
+    </div>
+
+    <!-- 05 fine-tune -->
+    <details class="card step fold" id="fineTune">
+      <summary class="step-head"><span class="step-n">05</span><div><h2 data-i18n="b.fine">Fine-tune</h2><p class="fold-sum" id="fineSum"></p></div><span class="opt-tag" data-i18n="b.optional">Optional</span><i class="chev" aria-hidden="true"></i></summary>
+      <div class="fold-body fine-grid three">
+        <div class="fine-col">
+          <h3 class="sub-h"><label for="maxQty" data-i18n="b.maxQty">Most of any one product</label></h3>
+          <div class="stepper"><button type="button" id="qtyMinus" aria-label="−">−</button><input id="maxQty" type="number" min="1" max="10" step="1" value="2" inputmode="numeric" /><button type="button" id="qtyPlus" aria-label="+">+</button></div>
+          <p class="hint" data-i18n="b.maxQtyD"></p>
+          <p class="field-err" id="qtyErr" role="alert"></p>
+        </div>
+        <div class="fine-col">
+          <h3 class="sub-h" data-i18n="b.alts">Alternatives</h3>
+          <div class="chips" id="altChips"></div>
+          <p class="hint" data-i18n="b.altsD"></p>
+        </div>
+        <div class="fine-col">
+          <h3 class="sub-h" data-i18n="b.minConf">Minimum nutrition confidence</h3>
+          <div class="seg seg-3" role="radiogroup" id="confGroup"></div>
+          <p class="hint" data-i18n="b.minConfD"></p>
+        </div>
+      </div>
+    </details>
+
+    <!-- 06 specific foods -->
+    <details class="card step fold" id="foodsFold">
+      <summary class="step-head"><span class="step-n">06</span><div><h2 data-i18n="b.foods">Choose specific foods</h2><p class="fold-sum" id="foodsSum"></p></div><span class="opt-tag" data-i18n="b.optional">Optional</span><i class="chev" aria-hidden="true"></i></summary>
+      <div class="fold-body">
+        <div class="cat-head"><p class="muted" data-i18n="b.productsD"></p><span class="count-pill" id="bMatchCount"></span></div>
+        <div class="toolbar">
+          <label class="search"><i aria-hidden="true">⌕</i><input id="bSearch" type="search" autocomplete="off" /></label>
+          <label class="select"><span class="sr" data-i18n="b.sort">Sort</span><select id="bSort"></select></label>
+        </div>
+        <div class="pins" id="pinBox" hidden>
+          <div class="pins-head"><b data-i18n="b.pinned">Your picks</b><button class="link-btn" id="clearPins" type="button" data-i18n="b.clearPins">Clear all</button></div>
+          <ul class="pin-list" id="pinList"></ul>
+        </div>
+        <ul class="plist" id="bList"></ul>
+        <div class="more-row"><button class="btn btn-ghost" id="bMore" type="button" data-i18n="b.showMore">Show more</button></div>
+      </div>
+    </details>
+  </div>
+
+  <div class="opt-bar" id="optBar">
+    <div class="opt-bar-inner wrap">
+      <div class="opt-summary" id="optSummary"></div>
+      <button class="btn btn-primary btn-lg magnetic" id="optimizeBtn" type="button"><span class="btn-label" data-i18n="b.optimize">Build My Basket</span><i class="spinner" aria-hidden="true"></i></button>
+    </div>
+  </div>
+
+  <section class="results wrap" id="results" hidden aria-live="polite"></section>
+</section>
+
+<!-- ================================================================ LIBRARY -->
+<section class="page" data-page="library" aria-labelledby="lTitle">
+  <div class="page-head wrap">
+    <p class="label" data-i18n="l.eyebrow">Food Library</p>
+    <h1 id="lTitle" class="display-3"><span class="line"><span class="split" data-i18n="l.title">Everything on the menu.</span></span></h1>
+    <p class="lead small" data-i18n="l.sub"></p>
+  </div>
+  <div class="wrap">
+    <div class="lib-tools card">
+      <div class="toolbar">
+        <label class="search"><i aria-hidden="true">⌕</i><input id="lSearch" type="search" autocomplete="off" /></label>
+        <label class="select"><span class="sr" data-i18n="b.sort">Sort</span><select id="lSort"></select></label>
+      </div>
+      <div class="chips" id="lSrcChips"></div>
+      <div class="lib-row">
+        <div class="chips small" id="lFtChips"></div>
+      </div>
+      <div class="lib-row">
+        <div class="chips small" id="lConfChips"></div>
+        <label class="switch"><input type="checkbox" id="lOptOnly" /><i aria-hidden="true"></i><span data-i18n="l.optOnly">Optimizer-ready only</span></label>
+      </div>
+    </div>
+    <p class="lib-count" id="lCount" aria-live="polite"></p>
+    <div class="lgrid" id="lGrid"></div>
+    <div class="sentinel" id="lSentinel"></div>
+  </div>
+</section>
+
+<!-- ================================================================ LAB -->
+<section class="page" data-page="lab" aria-labelledby="labTitle">
+  <div class="page-head wrap">
+    <p class="label" data-i18n="lab.eyebrow">Optimization Lab</p>
+    <h1 id="labTitle" class="display-3"><span class="line"><span class="split" data-i18n="lab.title">Inside the optimizer.</span></span></h1>
+    <p class="lead small" data-i18n="lab.sub"></p>
+  </div>
+  <div class="lab wrap">
+    <nav class="lab-nav" aria-label="Stages">
+      <a href="#lab-1" data-stage="1"><small>01</small><span data-i18n="lab.s1"></span></a>
+      <a href="#lab-2" data-stage="2"><small>02</small><span data-i18n="lab.s2"></span></a>
+      <a href="#lab-3" data-stage="3"><small>03</small><span data-i18n="lab.s3"></span></a>
+      <a href="#lab-4" data-stage="4"><small>04</small><span data-i18n="lab.s4"></span></a>
+      <a href="#lab-5" data-stage="5"><small>05</small><span data-i18n="lab.s5"></span></a>
+      <a href="#lab-wi" data-stage="6"><small>06</small><span data-i18n="lab.wi"></span></a>
+    </nav>
+    <div class="lab-body">
+      <section class="lab-stage card" id="lab-1"><header><span class="step-n">01</span><h2 data-i18n="lab.s1"></h2><span class="live-dot"><i></i><span data-i18n="lab.live">Live</span></span></header><p class="muted" data-i18n="lab.s1d"></p><div class="funnel" id="labFunnel"></div></section>
+      <section class="lab-stage card" id="lab-2"><header><span class="step-n">02</span><h2 data-i18n="lab.s2"></h2><span class="live-dot"><i></i><span data-i18n="lab.live">Live</span></span></header><p class="muted" data-i18n="lab.s2d"></p><div id="labModel"></div></section>
+      <section class="lab-stage card" id="lab-3"><header><span class="step-n">03</span><h2 data-i18n="lab.s3"></h2><span class="live-dot"><i></i><span data-i18n="lab.live">Live</span></span></header><p class="muted" data-i18n="lab.s3d"></p><div class="cons" id="labCons"></div></section>
+      <section class="lab-stage card" id="lab-4"><header><span class="step-n">04</span><h2 data-i18n="lab.s4"></h2></header><p class="muted" data-i18n="lab.s4d"></p>
+        <div class="bnc">
+          <p class="label muted" data-i18n="lab.illus">Conceptual illustration, not solver output</p>
+          <ol class="bnc-steps" id="bncSteps">
+            <li><b data-i18n="lab.st1"></b><span data-i18n="lab.st1d"></span></li>
+            <li><b data-i18n="lab.st2"></b><span data-i18n="lab.st2d"></span></li>
+            <li><b data-i18n="lab.st3"></b><span data-i18n="lab.st3d"></span></li>
+            <li><b data-i18n="lab.st4"></b><span data-i18n="lab.st4d"></span></li>
+          </ol>
+        </div>
+        <h3 class="mini-title" data-i18n="lab.lastRun">Last solver run</h3>
+        <div id="labSolver"></div>
+      </section>
+      <section class="lab-stage card" id="lab-5"><header><span class="step-n">05</span><h2 data-i18n="lab.s5"></h2></header><p class="muted" data-i18n="lab.s5d"></p><div id="labVerify"></div></section>
+      <section class="lab-stage card" id="lab-wi"><header><span class="step-n">06</span><h2 data-i18n="lab.wi"></h2></header><p class="muted" data-i18n="lab.wiD"></p>
+        <div class="wi-form">
+          <label class="select"><span data-i18n="lab.wiParam">Vary</span><select id="wiParam"></select></label>
+          <label class="field grow"><span data-i18n="lab.wiValues">Values</span><input id="wiValues" type="text" value="20, 50, 100" /></label>
+          <button class="btn btn-primary" id="wiRun" type="button"><span class="btn-label" data-i18n="lab.wiRun">Run scenarios</span><i class="spinner" aria-hidden="true"></i></button>
+        </div>
+        <div id="wiOut"></div>
+      </section>
+      <section class="lab-stage card notes"><header><h2 data-i18n="lab.notes"></h2></header><ul id="labNotes"></ul><a class="btn btn-ghost" href="#/builder" data-i18n="lab.toBuilder">Open the Basket Builder</a></section>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand"><span class="brand-word">nutriqo<span class="dot">.</span></span><p data-i18n="footer.note"></p></div>
+    <div class="foot-meta"><p data-i18n="footer.data"></p><p class="mono">v5.0 · <span id="footGenerated"></span></p></div>
+  </div>
+</footer>
+
+<!-- product drawer -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-backdrop" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1"><div id="drawerBody"></div></aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="loader" id="loader"><span data-i18n="misc.loading">Loading catalogue…</span></div>
+
+<!--DATA-->
+<script src="js/i18n.js"></script>
+<script src="js/model.js" id="src-model"></script>
+<script src="js/solver.js" id="src-solver"></script>
+<script src="js/motion.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
